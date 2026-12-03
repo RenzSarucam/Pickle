@@ -1,77 +1,82 @@
-# Supabase and Vercel setup
+﻿# Supabase and Vercel without Docker
 
-## Verified database
+The user explicitly chose **Vercel hosting and no Docker locally or in the application deployment setup**. Supabase remains the database and private file storage provider. The earlier Container and alwaysdata proposals are superseded. Do not run Docker or ask the user to create an alwaysdata account.
 
-The Singapore Supabase project is migrated. A read-only session-pooler check confirmed an empty public schema before normal migrations ran. The singleton control row exists; there are zero staff accounts and zero players. No demo or local records were imported. Existing local `.env` and data are preserved.
+## Verified services
 
-Both PDO and Laravel connect using SSL-required shared pooling. Use native one-shot parameterized queries with named prepares disabled. Do not enable PDO emulation: the first PostgreSQL suite proved that Laravel boolean bindings fail under emulation. The final PostgreSQL suite passed 83 tests / 375 assertions, including process races, report snapshot consistency, and shared temporary-upload cleanup. SQLite passed 80 tests / 338 assertions with one PostgreSQL-only test skipped.
+- Supabase PostgreSQL schema is migrated; initial staff/player counts were zero, with no demo/local data imported.
+- PostgreSQL transaction pooling uses native one-shot parameters, named prepares disabled, and SSL required. Prior full PostgreSQL suite: 83 tests / 375 assertions, including process races and consistent reports.
+- Private Supabase S3 storage passed actual upload, read, signed download, and deletion of the dedicated test object.
+- Existing local `.env` and data are preserved. Filled database/storage credentials are in ignored `.env.supabase` and `.env.vercel`.
 
-Runtime endpoint: `aws-0-ap-southeast-1.pooler.supabase.com:6543`, database `postgres`, user `postgres.luyqaerexmrzndrhwfso`. Session-mode port 5432 on the same shared pooler was verified and used for migration. Passwords stay in ignored private environment files.
+## Runtime and build
 
-## Storage setup
+`vercel.json` uses **vercel-php@0.8.0 (PHP 8.4)**, a community-maintained runtime, not official Vercel PHP support. The maintainer's PHP 8.4 demo currently reports GD enabled and PDO PostgreSQL available. The README extension list is incomplete; actual cloud deployment remains the final compatibility check.
 
-1. Supabase dashboard: Storage > New bucket. Name: `pickle-geng`. Leave Public bucket OFF.
-2. Storage settings: open S3 configuration / S3 access keys and generate server-side credentials. Copy the endpoint and region shown by the dashboard. An anon/publishable API key is not an S3 credential.
-3. Privately fill `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in local `.env.vercel`. Verify `AWS_ENDPOINT`, `AWS_DEFAULT_REGION`, and `AWS_BUCKET`. Never paste secret values in chat.
-4. Verify upload, read, signed download, and deletion of one dedicated test object before deployment.
+All requests go to `api/index.php`. Laravel handles application routes; only allowlisted canonical files beneath `public/build` are served directly with correct content types and immutable cache headers. This avoids a race between separate static builders and the PHP build hook. Framework caches, compiled views, and report files use writable temporary storage. Sessions/cache use PostgreSQL; permanent and temporary uploads use shared private S3 storage.
 
-The bucket stays private; staff pages use signed URLs. Livewire temporary uploads use shared S3 storage so separate function instances can handle upload and save. The protected scheduler cleans objects older than one day under `livewire-tmp/`, at most daily, without touching player photos or logos.
+The runtime installs production Composer dependencies. Our Composer `vercel` hook explicitly checks real platform requirements (the runtime installer itself bypasses them), discovers packages, installs locked Node dependencies, and builds assets after vendor pagination templates exist. No migrations, administrator creation, app-key generation or demo data occur in builds or requests.
+
+Docker deployment files were removed. Optional historical PostgreSQL Docker test utilities are not part of deployment and must not be run under the user's current preference. Native PHP and the SQLite suite verify local changes without Docker.
+
+## Vercel dashboard steps
+
+1. Add New > Project > import `RenzSarucam/Pickle`.
+2. Select branch `build/pickle-geng` after the updated no-Docker commit is pushed.
+3. Choose Framework Preset **Other**, not Container or Vite. Keep the repository root as the Root Directory. Do not set a static output directory or an npm build override; the PHP runtime's Composer hook handles the build.
+4. Under Environment Variables import the private `.env.vercel` into **Production**. Never paste its secrets into chat. Confirm database/S3 credentials and the stable app key. Set `APP_URL` to the actual HTTPS project domain; redeploy after URL/environment changes.
+5. Deploy. Inspect build logs: the explicit Composer platform check must pass, including GD, PostgreSQL, ZIP and XML. Do not disable this check to work around a missing extension.
+6. Verify `/up`, `/login`, actual staff login, Livewire updates, photo/logo upload and signed display, session operations and XLSX downloads. Local PHP success does not prove cloud runtime size or compatibility.
+
+Do not give production secrets to untrusted preview branches. No publicly deployed application has been verified yet.
 
 ## First administrator
 
-Run interactively from the workspace in PowerShell:
+Run privately in PowerShell from the workspace:
 
 ```powershell
 $env:PHP_INI_SCAN_DIR = Join-Path (Get-Location) 'tools/php'
 php artisan pickle:admin --env=supabase
 ```
 
-Enter name, email, and a private password at the prompts. This creates a real administrator in Supabase. Keep the app key stable and do not seed demo data.
+Supply name, email, and password at the prompts. This creates the real initial Supabase administrator. No default account/password exists.
 
-## Vercel deployment
+## Scheduler
 
-`Dockerfile.vercel` and `vercel.json` select Vercel's official Container framework preset, currently beta. The image packages PHP 8.4/FrankenPHP, required extensions, Laravel and compiled frontend assets. Vendor pagination templates are present during Tailwind compilation. Build/startup never run migrations, create accounts, or seed data.
-
-1. Commit the reviewed changes locally; push the chosen branch when authorized. Current remote: `RenzSarucam/Pickle`, branch `build/pickle-geng`.
-2. Vercel: Add New > Project > import that repository. Select the branch containing the new deployment files. Confirm framework Container, not Vite. Do not override the build command or static output directory; the Dockerfile handles the build.
-3. Import the filled private `.env.vercel` into Vercel Production environment variables. Set `APP_URL` to the actual HTTPS project domain. The private file already contains the stable app key, database password, and generated scheduler secret. Keep production secrets out of untrusted previews.
-4. Redeploy after environment changes. Verify `/up`, login, real photo/logo uploads, signed display, session actions, and XLSX downloads before inviting users.
-
-There is no local authenticated Vercel project yet. A logged-in Vercel website does not give this terminal deployment access. No public deployment URL is verified.
-
-## Every-minute scheduler
-
-Configure a trusted scheduler (for example Supabase Cron with an HTTP request) to POST once per minute to:
+After the deployment URL exists, configure a trusted scheduler to send **POST** once per minute to:
 
 ```text
 https://YOUR-PROJECT.vercel.app/internal/reconcile
 Authorization: Bearer <SCHEDULER_SECRET from the private environment>
 ```
 
-Keep the token private. Missing/wrong authorization returns 401; a missing server secret returns 503. Only this route is exempt from CSRF checks. Normal staff forms retain CSRF protection. Regular Vercel Hobby Cron Jobs are daily and do not meet the one-minute requirement. Configure the destination after deployment, then verify an expired session closes without staff activity.
+Supabase Cron with an HTTP request is an option. Keep the secret private. Missing/wrong tokens return 401; no configured server secret returns 503. Only this endpoint is exempt from CSRF. Daily-only regular Vercel Hobby Cron Jobs do not meet the required interval.
 
-## Local verification
+Reconciliation closes overdue sessions without user activity and cleans shared temporary objects older than one day under `livewire-tmp/`, at most daily. Permanent photos/logos are outside that cleanup prefix.
+
+## Local verification without Docker
 
 ```powershell
 $env:PHP_INI_SCAN_DIR = Join-Path (Get-Location) 'tools/php'
-php tools/setup-pgsql.php
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-pgsql.ps1
 php artisan test
 npm.cmd run build
-docker build -f Dockerfile.vercel -t pickle-geng:vercel-check .
+composer validate --no-check-publish
 ```
 
-Docker Desktop must be running. Each PostgreSQL suite uses a fresh random database on a labelled localhost:55432 container; tests never target Supabase. Guards reject cloud targets and cached database config. Secrets, runtime files, existing uploads and developer credentials are excluded from Docker and Vercel upload contexts.
+The API entrypoint was additionally tested using native PHP's development server against isolated local QA data. No test targets the cloud production database. Node is pinned to 22.x for Vercel.
 
-Initial Alpine attempts hit dependency-download and package-extraction errors. The final Debian-based image built successfully. With a read-only root filesystem and writable temporary storage, HTTP checks passed health, real PostgreSQL login, seven staff routes, scheduler authorization/execution, production pagination CSS, and exclusion of private source files. Cloud S3 uploads and actual Vercel deployment remain to verify.
+Latest local evidence: **82 SQLite tests passed / 348 assertions**, with one PostgreSQL-only test skipped; Vite, Pint and production Composer platform checks passed. Native HTTP checks passed health, real QA login, seven staff pages, scheduler authorization/execution, production pagination CSS and private-file 404s. A fresh independent reviewer found one build-order issue, fixed by explicit root install/build no-ops so the PHP Composer hook owns the build. The published runtime0.8 package was inspected and does invoke that hook. Hosted Vercel bundle/runtime behavior still needs an actual deployment.
 
-Back up the database, uploads, and matching app key for useful recovery. Old local data/photos are not automatically copied to Supabase.
+Keep backups of the database, private uploads, and matching application key. Existing local records/photos are not imported automatically.
+
+## Disk cleanup status
+
+Only the stopped Pickle verification containers and the `pickle-geng:vercel-check` image were removed. Targeted build-cache cleanup reclaimed zero bytes. Other projects' Docker resources were not removed. Windows C: remains nearly full; no global prune, Docker shutdown, or virtual disk compaction has been performed.
 
 Sources checked December 3, 2026:
 
+- [Community runtime and support status](https://github.com/vercel-community/php)
+- [Maintainer's GD update](https://github.com/vercel-community/php/issues/481)
+- [PHP 8.4 runtime demo](https://example-php-8-4.vercel.app/)
 - [Supabase poolers](https://supabase.com/docs/guides/database/connecting-to-postgres)
-- [PHP one-shot parameters](https://www.php.net/manual/en/class.pdo-pgsql.php)
-- [Supabase S3 keys](https://supabase.com/docs/guides/storage/s3/authentication)
-- [Supabase bucket creation](https://supabase.com/docs/guides/storage/buckets/creating-buckets)
-- [Vercel containers](https://vercel.com/docs/functions/runtimes/container)
-- [Vercel PHP deployment](https://vercel.com/kb/guide/deploy-php-on-vercel-with-docker)
+- [Supabase S3 credentials](https://supabase.com/docs/guides/storage/s3/authentication)

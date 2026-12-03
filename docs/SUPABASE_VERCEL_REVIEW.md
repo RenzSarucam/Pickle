@@ -1,5 +1,15 @@
 # Supabase / Vercel implementation review
 
+## Current: Vercel without Docker
+
+The user retained Vercel and explicitly rejected Docker locally and in deployment setup. Root Docker deployment files were removed; `vercel.json` now uses `vercel-php@0.8.0` with PHP 8.4. The maintainer's PHP 8.4 demo reports GD enabled and PDO PostgreSQL available. Existing PhpSpreadsheet, database and S3 behavior are preserved.
+
+One fresh reviewer examined the transition. Its P2 build-order finding was fixed by explicit root install/build overrides; Composer's `vercel` hook installs locked Node dependencies and builds assets after the runtime installs PHP dependencies. Our explicit production platform check compensates for the runtime installer's bypass. No additional actionable findings remained.
+
+Native HTTP checks caught front-controller path normalization on Windows; the entrypoint now presents a stable script path before request capture. Health, QA login, seven staff routes, authenticated scheduler, CSS and private-file exclusion pass. Canonical asset allowlisting/traversal protection tests passed after failing first. Final SQLite evidence: 82 passed, 1 PostgreSQL-only skipped, 348 assertions. Vite, Pint, Composer configuration and production platform checks passed. No Docker was run for this transition. Actual hosted Vercel deployment remains unverified.
+
+## Historical: Container approach
+
 One fresh independent reviewer examined the uncommitted PostgreSQL, scheduler, storage, and container changes. Two P2 issues were identified and addressed:
 
 1. **S3 temporary object retention:** Livewire skips its ordinary stale-upload cleanup on S3. Added `TemporaryUploadCleanup`, called by the protected scheduler, using a shared cache lock and daily completion key. It deletes only objects older than one day under `livewire-tmp/`. A regression test first failed, then passed; recent temporary and permanent player objects are retained.

@@ -35,6 +35,10 @@
         }
     },
     "scripts": {
+        "vercel": [
+            "@composer check-platform-reqs --no-dev",
+            "@php tools/build-vercel.php"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
