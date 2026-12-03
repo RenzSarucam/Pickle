@@ -96,7 +96,12 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
-            'sslmode' => 'prefer',
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // One-shot parameterized queries work with transaction pooling and boolean bindings.
+            'options' => extension_loaded('pdo_pgsql') ? [
+                PDO::ATTR_EMULATE_PREPARES => false,
+                constant(PHP_VERSION_ID >= 80400 ? 'Pdo\\Pgsql::ATTR_DISABLE_PREPARES' : 'PDO::PGSQL_ATTR_DISABLE_PREPARES') => true,
+            ] : [],
         ],
 
         'sqlsrv' => [

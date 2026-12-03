@@ -7,6 +7,7 @@ use App\Models\Player;
 use App\Services\AttendanceService;
 use App\Services\PlayerService;
 use App\Services\StaffAccess;
+use App\Support\Media;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -81,7 +82,7 @@ class PlayerManager extends Component
         try {
             if ($this->photo) {
                 $this->validate(['photo' => 'image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=4096,max_height=4096']);
-                $storedPath = $this->photo->store('players', 'public');
+                $storedPath = $this->photo->store('players', Media::disk());
                 $data['profile_photo'] = $storedPath;
             }
             $service = app(PlayerService::class);
@@ -92,7 +93,7 @@ class PlayerManager extends Component
             }
         } catch (\Throwable $error) {
             if ($storedPath) {
-                Storage::disk('public')->delete($storedPath);
+                Storage::disk(Media::disk())->delete($storedPath);
             }
             throw $error;
         }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureActiveUser;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,8 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
-        $middleware->alias(['active' => \App\Http\Middleware\EnsureActiveUser::class]);
+        $middleware->validateCsrfTokens(except: ['internal/reconcile']);
+        if (env('TRUST_HOSTING_PROXY', false)) {
+            $middleware->trustProxies(at: '*');
+        }
+        $middleware->alias(['active' => EnsureActiveUser::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

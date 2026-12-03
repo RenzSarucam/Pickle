@@ -9,14 +9,14 @@ use Illuminate\Validation\ValidationException;
 
 $root = dirname(__DIR__, 2);
 require $root.'/vendor/autoload.php';
-if (getenv('DB_CONNECTION') !== 'mysql' || ! str_ends_with(getenv('DB_DATABASE') ?: '', '_test')) {
+if (! in_array(getenv('DB_CONNECTION'), ['mysql', 'pgsql'], true) || ! str_ends_with(getenv('DB_DATABASE') ?: '', '_test')) {
     exit(3);
 }
 $input = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 $app = require $root.'/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 require_once $root.'/tools/database-isolation.php';
-pickleRequireIsolatedDatabase($app, 'mysql', getenv('DB_DATABASE') ?: '', getenv('DB_HOST') ?: '127.0.0.1', (int) (getenv('DB_PORT') ?: 33076));
+pickleRequireIsolatedDatabase($app, getenv('DB_CONNECTION'), getenv('DB_DATABASE') ?: '', getenv('DB_HOST') ?: '127.0.0.1', (int) (getenv('DB_PORT') ?: (getenv('DB_CONNECTION') === 'pgsql' ? 55432 : 33076)));
 touch($input['ready']);
 $deadline = microtime(true) + 20;
 while (! file_exists($input['go'])) {

@@ -11,6 +11,8 @@
 .env.production
 .env.*
 !.env.example
+!.env.supabase.example
+!.env.vercel.example
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
@@ -28,4 +30,5 @@ yarn-error.log
 /.superpowers/
 /.bootstrap-laravel/
 /.runtime/
+/.vercel/
 /tools/php/*.local.ini

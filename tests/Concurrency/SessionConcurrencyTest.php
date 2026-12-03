@@ -18,7 +18,7 @@ class SessionConcurrencyTest extends TestCase
 {
     public function test_process_races_preserve_activation_assignment_results_and_swaps(): void
     {
-        $this->assertSame('mysql', config('database.default'));
+        $this->assertContains(config('database.default'), ['mysql', 'pgsql']);
         $actor = User::create(['name' => 'Concurrency test', 'email' => bin2hex(random_bytes(8)).'@example.test', 'password' => bin2hex(random_bytes(16)), 'role' => 'admin', 'is_active' => true]);
         $sessions = app(OpenPlaySessionService::class);
         $input = ['name' => 'Race fixture', 'session_date' => '2026-12-06', 'start_time' => '17:00'];

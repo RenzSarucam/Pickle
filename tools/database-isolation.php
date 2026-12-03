@@ -9,6 +9,10 @@ function pickleEnvironment(string $name, string $value): void
 
 function pickleRequireIsolatedDatabase($app, string $driver, string $database, ?string $host = null, ?int $port = null): void
 {
+    if ($driver === 'pgsql' && ($host !== '127.0.0.1' || $port !== 55432
+        || ! preg_match('/^pickle_(?:geng|[a-f0-9]{16})_test$/D', $database))) {
+        throw new RuntimeException('Database isolation refused: unexpected PostgreSQL test target.');
+    }
     if ($app->configurationIsCached() || is_file($app->getCachedConfigPath())) {
         throw new RuntimeException('Database isolation refused: cached configuration is active.');
     }

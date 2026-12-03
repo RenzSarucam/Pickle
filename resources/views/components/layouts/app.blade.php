@@ -15,7 +15,7 @@
 @php($nav=[['dashboard','/','layout-dashboard','Dashboard'],['open-play','/open-play','shuffle','Open Play'],['players','/players','users','Players'],['waiting-queue','/waiting-queue','list-ordered','Waiting Queue'],['leaderboard','/leaderboard','trophy','Leaderboard'],['statistics','/statistics','chart-no-axes-combined','Statistics'],['game-history','/game-history','history','Game History'],['session-history','/session-history','calendar-days','Session History'],['settings','/settings','settings','Settings']])
 <aside class="sidebar">
     <a href="/" class="brand" aria-label="Pickle Geng home">
-        @if($logo=\App\Models\Setting::where('key','logo')->value('value'))<img src="{{ Storage::disk('public')->url($logo) }}" alt="Pickle Geng" class="brand-logo">@else<span class="brand-mark" aria-hidden="true">p<span>g</span></span><span>pickle<span class="accent">geng</span><small>Play. Shuffle. Repeat.</small></span>@endif
+        @if($logo=\App\Models\Setting::where('key','logo')->value('value'))<img src="{{ \App\Support\Media::url($logo) }}" alt="Pickle Geng" class="brand-logo">@else<span class="brand-mark" aria-hidden="true">p<span>g</span></span><span>pickle<span class="accent">geng</span><small>Play. Shuffle. Repeat.</small></span>@endif
     </a>
     <p class="nav-label">THE CLUBHOUSE</p>
     <nav aria-label="Main navigation">@foreach($nav as [$route,$url,$icon,$label])<a href="{{ $url }}" class="nav-item {{ request()->routeIs($route.'*')?'selected':'' }}" @if(request()->routeIs($route.'*')) aria-current="page" @endif><x-icon :name="$icon"/><span>{{ $label }}</span></a>@endforeach</nav>

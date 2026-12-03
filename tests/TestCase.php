@@ -18,6 +18,8 @@ abstract class TestCase extends BaseTestCase
             pickleRequireIsolatedDatabase($app, 'sqlite', ':memory:');
         } elseif ($driver === 'mysql') {
             pickleRequireIsolatedDatabase($app, 'mysql', getenv('DB_DATABASE') ?: '', getenv('DB_HOST') ?: '127.0.0.1', (int) (getenv('DB_PORT') ?: 33076));
+        } elseif ($driver === 'pgsql') {
+            pickleRequireIsolatedDatabase($app, 'pgsql', getenv('DB_DATABASE') ?: '', getenv('DB_HOST') ?: '127.0.0.1', (int) (getenv('DB_PORT') ?: 55432));
         } else {
             throw new \RuntimeException('Database isolation refused: unsupported test driver.');
         }

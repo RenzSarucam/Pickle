@@ -7,6 +7,22 @@ use Tests\TestCase;
 
 class DatabaseIsolationGuardTest extends TestCase
 {
+    public function test_postgresql_guard_refuses_cloud_and_non_test_targets_without_querying(): void
+    {
+        foreach ([['db.example.supabase.co', 5432, 'pickle_geng_test'], ['127.0.0.1', 55432, 'postgres'], ['127.0.0.1', 5432, 'pickle_geng_test']] as [$host, $port, $database]) {
+            config(['database.default' => 'pgsql', 'database.connections.pgsql.url' => null,
+                'database.connections.pgsql.host' => $host, 'database.connections.pgsql.port' => $port,
+                'database.connections.pgsql.database' => $database]);
+            DB::purge('pgsql');
+            try {
+                pickleRequireIsolatedDatabase($this->app, 'pgsql', $database, $host, $port);
+                $this->fail('Unsafe PostgreSQL test target was accepted.');
+            } catch (\RuntimeException $error) {
+                $this->assertStringContainsString('isolation refused', $error->getMessage());
+            }
+        }
+    }
+
     public function test_cached_configuration_is_rejected_before_any_query(): void
     {
         require_once base_path('tools/database-isolation.php');

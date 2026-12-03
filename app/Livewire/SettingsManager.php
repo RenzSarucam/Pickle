@@ -6,6 +6,7 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Services\StaffAccess;
 use App\Services\StaffAccountService;
+use App\Support\Media;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -75,7 +76,7 @@ class SettingsManager extends Component
     {
         StaffAccess::authorize(auth()->user(), true);
         $this->validate(['logo' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=2048,max_height=2048']);
-        $path = $this->logo->store('branding', 'public');
+        $path = $this->logo->store('branding', Media::disk());
         Setting::updateOrCreate(['key' => 'logo'], ['value' => $path]);
         $this->logo = null;
         $this->dispatch('toast', message: 'Logo updated. Reload to see your new identity.');
@@ -83,6 +84,6 @@ class SettingsManager extends Component
 
     public function render()
     {
-        return view('livewire.settings-manager', ['staff' => auth()->user()->role === 'admin' ? User::orderBy('name')->get() : collect()])->layout('components.layouts.app',['title' => 'Settings']);
+        return view('livewire.settings-manager', ['staff' => auth()->user()->role === 'admin' ? User::orderBy('name')->get() : collect()])->layout('components.layouts.app', ['title' => 'Settings']);
     }
 }

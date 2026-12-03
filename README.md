@@ -4,7 +4,9 @@
 
 ## Requirements
 
-PHP 8.2+ with PDO MySQL, mbstring, DOM/XML, fileinfo, curl, ZIP, and GD; Composer; Node 22+; MySQL 8 with InnoDB. This project currently uses Laravel 12, Livewire 4, Tailwind 4, Alpine (bundled by Livewire), Chart.js, Lucide, Inter, PhpSpreadsheet, and PHPUnit. Commit and deploy the lockfiles.
+PHP 8.2+ with the matching PDO MySQL/PostgreSQL driver, mbstring, DOM/XML, fileinfo, curl, ZIP, and GD; Composer; Node 22+; MySQL 8 with InnoDB or PostgreSQL 17. This project currently uses Laravel 12, Livewire 4, Tailwind 4, Alpine (bundled by Livewire), Chart.js, Lucide, Inter, PhpSpreadsheet, and PHPUnit. Commit and deploy the lockfiles.
+
+For the selected Supabase PostgreSQL + Vercel deployment, follow [the deployment guide](docs/SUPABASE_SETUP.md). Vercel uses its official Container Runtime (beta), with private shared object storage and an external every-minute scheduler. Database compatibility tests and migrations are verified; actual hosting/storage deployment must still be checked.
 
 Use a currently supported PHP patch release in production. The workstation's PHP 8.2.12 is suitable only for this development verification. Laravel 12 security support ends February 24, 2027; plan a supported PHP/Laravel upgrade before then. See the [official support policy](https://laravel.com/php/docs/13.x/releases).
 

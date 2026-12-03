@@ -28,7 +28,7 @@ class ReportExportService
                     $attendance[] = [$m->player->full_name, $m->player_id, $log->action, $this->date($log->occurred_at), $m->status];
                 }
             }
-            $games = $s->matches->map(fn ($g) => [$g->game_number, $g->court->name, $g->participants->where('team', 'A')->pluck('player.full_name')->join(' / '), $g->participants->where('team', 'B')->pluck('player.full_name')->join(' / '), $g->team_a_score, $g->team_b_score, $g->winning_team, $g->status, $g->duration_seconds, $this->date($g->ended_at), $g->cancellation_reason])->all();
+            $games = $s->matches->sortBy('game_number')->values()->map(fn ($g) => [$g->game_number, $g->court->name, $g->participants->where('team', 'A')->pluck('player.full_name')->join(' / '), $g->participants->where('team', 'B')->pluck('player.full_name')->join(' / '), $g->team_a_score, $g->team_b_score, $g->winning_team, $g->status, $g->duration_seconds, $this->date($g->ended_at), $g->cancellation_reason])->all();
 
             return [
                 'Session Summary' => [['Field', 'Value'], ['Session', $s->name], ['Venue', $s->venue_name], ['Date', $s->session_date->format('Y-m-d')], ['Status', $s->status], ['Start (Asia/Manila)', $this->date($s->started_at)], ['End (Asia/Manila)', $this->date($s->ended_at ?? $s->scheduled_end_at)], ['Duration minutes', $s->duration_minutes], ['Courts', $s->courts->count()], ['Participants', $s->memberships->count()], ['Completed games', $s->matches->where('status', 'completed')->count()]],
@@ -82,7 +82,7 @@ class ReportExportService
             } $rows[] = $row;
         }
 
-return $rows;
+        return $rows;
     }
 
     private function write(array $sheets): string

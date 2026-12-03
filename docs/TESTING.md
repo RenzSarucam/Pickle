@@ -41,3 +41,14 @@ node tools/browser-workflow.mjs
 The first checks 11 major routes at widths 375/390/768/1024/1440/1920 in dark/light, records HTTP/overflow/images/console results and screenshots. The second mutates QA fixtures to verify scoring errors, legal rotation, start, theme persistence, registration/stars/search. It must never target production. Screenshots, credentials and reports remain under ignored `.runtime`; summarized evidence belongs in QA_REPORT.
 
 Test-first evidence and decisions are summarized in EXECUTION_LEDGER. Browser capture alone does not establish visual quality; inspect representative screenshots and correct observed problems. All reported pass counts must come from actual executed commands.
+# PostgreSQL / Supabase compatibility
+
+The PostgreSQL suite uses a labelled Docker container bound only to `127.0.0.1:55432`. It creates a fresh random database ending in `_test` on every run. Never point it at Supabase. The database guard checks effective parsed URL, database name, exact localhost/port, and cached configuration before any test query.
+
+```powershell
+$env:PHP_INI_SCAN_DIR = Join-Path (Get-Location) 'tools/php'
+php tools/setup-pgsql.php
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-pgsql.ps1
+```
+
+Credentials remain in ignored `.runtime/pgsql-credentials.json`; the Docker env file is also ignored and excluded from deployment. Tests exercise native one-shot PostgreSQL parameters (named prepares disabled), booleans, normal migrations, all domain/UI features, concurrent mutations, and consistent report snapshots. The PostgreSQL-only binding regression is deliberately skipped by the SQLite suite.

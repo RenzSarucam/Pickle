@@ -1,0 +1,67 @@
+FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
+RUN IPE_GD_WITHOUTAVIF=1 IPE_PROCESSOR_COUNT=2 install-php-extensions pdo_pgsql pdo_mysql gd intl zip bcmath opcache
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+WORKDIR /app
+
+FROM php-base AS dependencies
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --optimize-autoloader
+COPY app ./app
+COPY bootstrap ./bootstrap
+COPY config ./config
+COPY database ./database
+COPY routes ./routes
+COPY resources ./resources
+COPY artisan ./artisan
+RUN mkdir -p storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs \
+    && composer dump-autoload --no-dev --optimize --no-scripts \
+    && php artisan package:discover --ansi \
+    && composer check-platform-reqs --no-dev
+
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY resources ./resources
+COPY public ./public
+COPY vite.config.js ./
+COPY --from=dependencies /app/vendor/laravel/framework/src/Illuminate/Pagination/resources/views ./vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+COPY --from=dependencies /app/vendor/livewire/livewire/src/Features/SupportPagination/views ./vendor/livewire/livewire/src/Features/SupportPagination/views
+RUN npm run build
+
+FROM php-base AS runtime
+COPY --from=dependencies /app /app
+COPY public ./public
+COPY --from=assets /app/public/build ./public/build
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY deploy/start-container.sh /usr/local/bin/start-pickle
+RUN sed -i 's/\r$//' /usr/local/bin/start-pickle && chmod +x /usr/local/bin/start-pickle
+ENV PORT=80 \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    SESSION_DRIVER=database \
+    SESSION_SECURE_COOKIE=true \
+    SESSION_HTTP_ONLY=true \
+    CACHE_STORE=database \
+    QUEUE_CONNECTION=sync \
+    LOG_CHANNEL=stderr \
+    LOG_LEVEL=warning \
+    DB_CONNECTION=pgsql \
+    DB_SSLMODE=require \
+    MEDIA_DISK=s3 \
+    MEDIA_SIGNED_URLS=true \
+    FILESYSTEM_DISK=s3 \
+    LIVEWIRE_UPLOAD_DISK=s3 \
+    TRUST_HOSTING_PROXY=true \
+    LARAVEL_STORAGE_PATH=/tmp/pickle-storage \
+    VIEW_COMPILED_PATH=/tmp/pickle-storage/framework/views \
+    APP_CONFIG_CACHE=/tmp/pickle-cache/config.php \
+    APP_ROUTES_CACHE=/tmp/pickle-cache/routes.php \
+    APP_EVENTS_CACHE=/tmp/pickle-cache/events.php \
+    APP_SERVICES_CACHE=/tmp/pickle-cache/services.php \
+    APP_PACKAGES_CACHE=/tmp/pickle-cache/packages.php \
+    XDG_CONFIG_HOME=/tmp/caddy/config \
+    XDG_DATA_HOME=/tmp/caddy/data
+EXPOSE 80
+CMD ["/usr/local/bin/start-pickle"]

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\ReconcileController;
 use App\Http\Controllers\ReportDownloadController;
 use App\Livewire\Dashboard;
 use App\Livewire\GameHistory;
@@ -14,6 +15,8 @@ use App\Livewire\SessionHistory;
 use App\Livewire\SettingsManager;
 use App\Livewire\Statistics;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/internal/reconcile', ReconcileController::class)->middleware('throttle:30,1');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionController::class, 'create'])->name('login');
