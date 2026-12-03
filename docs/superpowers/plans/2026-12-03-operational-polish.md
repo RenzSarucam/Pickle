@@ -10,7 +10,7 @@
 - [x] Implement scoring defaults, conditional modal queries, coalesced icon refresh, navigation and visible request feedback, Singapore region.
 - [x] Refine spacing and equal card rows; place account at top of sidebar. Check six widths in both themes using installed Chrome.
 - [x] Add exactly 19 labelled fictional players through PlayerService in one guarded, repeat-safe live transaction; no attendance/results.
-- [ ] Run PHPUnit, formatting/build, browser checks, one final independent review, then push to the existing deployment branch and verify live behavior.
+- [x] Run PHPUnit, formatting/build, browser checks, one final independent review, then push to the existing deployment branch and verify live behavior.
 
 ## Evidence / rulings
 
@@ -24,3 +24,4 @@
 - Browser: 36 pages across widths 375/390/768/1024/1440/1920 and both themes; no overflow, broken images, or JavaScript errors. Card row heights and >=8px icon gaps checked. Representative screenshots inspected. Sidebar navigation retained the document across Players/Statistics/Dashboard and charts rendered after repeat visits. Workflow verified invalid tied scores, valid 11–10 rotation, next-game start, theme persistence, registration, live star feedback and persisted rating, search.
 - Live provisioning created exactly 19 labelled `(Sample)` players through PlayerService; guarded PostgreSQL advisory-locked transaction. Repeat execution created zero duplicates. No attendance or game rows created. IDs/marker manifest stays ignored in `.runtime/requested-sample-players.json`.
 - Final independent review found no remaining Important/Critical issues. Its polling finding was corrected: retain specified 4-second updates with visibility gating rather than trading freshness for speed.
+- Deployment `76a4978` verified at `https://pickle-geng-app.vercel.app`: new CSS, authenticated dashboard/top sidebar account, live sample listing, and first-to-target session form all pass. Actual response region changed from `sin1::iad1` to `sin1::sin1`. Observed warm authenticated responses: dashboard 268 ms, player directory 444 ms, session form 403 ms (individual observations, not a load benchmark). Private details/reports remain ignored. Live games were not created just for verification.
