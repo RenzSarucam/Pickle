@@ -1,0 +1,32 @@
+import { chromium, expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+const credentials=JSON.parse(await fs.readFile('.runtime/browser-credentials.json','utf8'));
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844}});
+const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+try {
+    await page.goto('http://127.0.0.1:8765/login');
+    await page.getByLabel('Email address').fill(credentials.email); await page.getByLabel('Password',{exact:true}).fill(credentials.password);
+    await page.getByRole('button',{name:'Sign in',exact:true}).click(); await page.waitForURL('http://127.0.0.1:8765/');
+    const court=page.locator('article.court-card').filter({has:page.getByRole('heading',{name:'Court 1',exact:true})});
+    await court.getByRole('button',{name:'Submit final score',exact:true}).click();
+    const dialog=page.getByRole('dialog',{name:'Court 1 · Final score',exact:true}); await expect(dialog).toBeVisible();
+    await expect(dialog.locator('input[type=number]')).toHaveCount(2);
+    await dialog.locator('input[type=number]').nth(0).fill('11'); await dialog.locator('input[type=number]').nth(1).fill('10');
+    await dialog.getByRole('button',{name:'Save result & assign next players',exact:true}).click();
+    await expect(dialog.getByRole('alert')).toContainText('This result could not end a game');
+    await page.screenshot({path:'.runtime/screenshots/score-validation-mobile.png',fullPage:true});
+    await dialog.locator('input[type=number]').nth(1).fill('7'); await dialog.getByRole('button',{name:'Save result & assign next players',exact:true}).click();
+    await expect(dialog).not.toBeVisible(); await expect(court.getByRole('button',{name:'Start game',exact:true})).toBeVisible();
+    await court.getByRole('button',{name:'Start game',exact:true}).click(); await expect(court.getByRole('button',{name:'Submit final score',exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Toggle light and dark theme',exact:true}).click();
+    const theme=await page.locator('html').getAttribute('data-theme'); await page.reload(); await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+    await page.goto('http://127.0.0.1:8765/players'); await page.getByRole('button',{name:'Register player',exact:true}).click();
+    const register=page.getByRole('dialog',{name:'Register player',exact:true}); await expect(register).toBeVisible();
+    await register.getByLabel('Full name',{exact:true}).fill('Browser QA Player'); await register.getByRole('button',{name:'4 star: Advanced',exact:true}).click();
+    await register.getByRole('button',{name:'Save player',exact:true}).click(); await expect(register).not.toBeVisible();
+    await page.getByRole('searchbox',{name:'Find a player',exact:true}).fill('Browser QA Player'); await expect(page.getByRole('heading',{name:'Browser QA Player',exact:true})).toBeVisible();
+    if(errors.length) throw new Error(errors.join('; '));
+    await fs.writeFile('.runtime/browser-workflow.json',JSON.stringify({passed:true,checks:['login','native score dialog','invalid score errors','valid score and rotation','next game starts','theme persistence','player registration','star rating','directory search'],errors},null,2));
+    console.log('Browser workflow passed: login, scoring, rotation, theme persistence, registration, rating, and search.');
+} finally { await browser.close(); }

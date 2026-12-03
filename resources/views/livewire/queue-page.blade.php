@@ -1,0 +1,1 @@
+<div><div class="page-heading"><div><p class="eyebrow">FAIR PLAY STARTS HERE</p><h1>The next game is coming.</h1><p class="muted">One shared queue across every court.</p></div><a class="button" href="/open-play">Back to open play</a></div><div class="queue-full"><livewire:waiting-queue/></div></div>

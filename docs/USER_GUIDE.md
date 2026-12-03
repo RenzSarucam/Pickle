@@ -1,0 +1,40 @@
+# User guide
+
+## Staff and players
+
+Administrators create the first account with `pickle:admin` and manage facilitators in Settings. Facilitators operate sessions, register new players with initial star ratings, and export session reports. Only administrators edit existing player records/stars, archive players, correct results, manage staff/defaults/logo, and export broad/player statistics. Regular players never log in.
+
+In Players, search/filter the directory, register a name, optional nickname/photo/notes, and 1–5 skill stars. Duplicate names show a warning but remain permitted for different people. Archive only after resolving active attendance; history remains available. Profile pages show completed-game metrics, chart summaries, games, and session attendance.
+
+## Run an open play session
+
+1. Create a session draft. Defaults are three courts, three hours, target 11, win by two, balanced shuffle. Set Manila date/start, venue, duration, custom court names, cap/rules, and notes as needed.
+2. Start the draft on Dashboard. The actual start determines the authoritative countdown; scheduled start remains recorded.
+3. Select registered players in Bring players in and check in together. Register & check in adds a new player directly from this panel. Directory check-in also works.
+4. Press Shuffle & assign. Four eligible players reserve each court; the remainder stay in the shared queue. With 18 players and three courts, 12 are assigned and six wait.
+5. Start each assigned game. Before starting, swap teammates/opponents, players from other assigned courts, or a waiting replacement. Reshuffle unstarted games if needed. Playing participants are frozen.
+6. Submit the final legal score when a game ends. The court immediately takes the next eligible group; other courts keep playing. Finished players return behind older waiters unless resting or checking out. Start the next assigned game explicitly.
+
+## Availability and emergencies
+
+Waiting players may check out or rest from queue actions. Resume returns resting players to the back. Players can also change availability from the directory. Assigned checkout/rest safely cancels that unstarted assignment, preserves unaffected queue priority, and fills available courts fairly. Playing checkout/rest requests take effect after the game; the UI does not remove participants mid-game.
+
+For an emergency, abandon the ongoing game with a reason first, then check the player out. Abandoned games have no invented score and do not affect rankings. Cancelled assignments remain in history and restore unplayed priority.
+
+## Timer and closing
+
+The timer survives refresh, sign-out, and device changes. It warns at 30/15/5 minutes. At zero, the session closes, releases unstarted assignments, stops new starts/assignments, and lets ongoing games finish. It finalizes when none remain, checking remaining attendees out with preserved events.
+
+Use Extend minutes for 15, 30, 60, or any valid custom minute count. An active or still-closing session can extend; completed sessions never reopen. End session follows the same closing rules. Only one active or closing session is permitted at once. Add courts while active; disable only idle courts.
+
+## Results, rankings, and reports
+
+Game History preserves every state. Administrators select Correct result for a completed match, enter legal scores and a reason, and save an audit. Rankings/profile/report metrics update; rotation never repeats.
+
+Rankings sort by wins, exact win percentage, and point differential. Equal competitive results share ranks (1, 1, 3). The podium shows all players tied at ranks 1–3 and honest gaps. Zero-game players are unranked; stars are ability assessments, not points. Team scores are credited to each teammate and are not individual rally counts.
+
+Filter current session, Manila today/week/month, all time, or custom dates. Session History opens attendance events, assignments, scores, statistics, and standings. Export session XLSX produces five formatted worksheets. Administrators can additionally export filtered rankings and individual-player statistics.
+
+## Display and settings
+
+Use the sun/theme control for persistent light/dark mode. Mobile More contains Queue, Statistics, History, Settings, and logout. Administrators can change new-session defaults, replace the logo using a validated image, and create/edit/deactivate facilitators. Account deactivation removes access on subsequent requests.

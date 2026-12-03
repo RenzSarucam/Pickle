@@ -1,0 +1,1 @@
+<button type="button" class="icon-button theme-button" aria-label="Toggle light and dark theme" x-data @click="const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('pickle-theme',theme);$wire.saveTheme(theme)"><x-icon name="sun"/></button>

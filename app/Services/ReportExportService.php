@@ -1,0 +1,44 @@
+<?php
+namespace App\Services;
+
+use App\Data\StatisticsFilter;
+use App\Models\{OpenPlaySession,Player,User};
+use PhpOffice\PhpSpreadsheet\{Spreadsheet,Writer\Xlsx,Cell\DataType};
+
+class ReportExportService
+{
+    public function session(int $sessionId,User $actor):string
+    {
+        StaffAccess::authorize($actor); $s=OpenPlaySession::with(['memberships.player','memberships.logs','matches.participants.player','matches.court','courts'])->findOrFail($sessionId);
+        $filter=new StatisticsFilter('current_session',$s->id); $stats=app(StatisticsService::class)->players($filter)->whereIn('player_id',$s->memberships->pluck('player_id'));
+        $attendance=[]; foreach($s->memberships as $m) foreach($m->logs as $log) $attendance[]=[$m->player->full_name,$m->player_id,$log->action,$this->date($log->occurred_at),$m->status];
+        $games=$s->matches->map(fn($g)=>[$g->game_number,$g->court->name,$g->participants->where('team','A')->pluck('player.full_name')->join(' / '),$g->participants->where('team','B')->pluck('player.full_name')->join(' / '),$g->team_a_score,$g->team_b_score,$g->winning_team,$g->status,$g->duration_seconds,$this->date($g->ended_at),$g->cancellation_reason])->all();
+        return $this->write([
+            'Session Summary'=>[['Field','Value'],['Session',$s->name],['Venue',$s->venue_name],['Date',$s->session_date->format('Y-m-d')],['Status',$s->status],['Start (Asia/Manila)',$this->date($s->started_at)],['End (Asia/Manila)',$this->date($s->ended_at??$s->scheduled_end_at)],['Duration minutes',$s->duration_minutes],['Courts',$s->courts->count()],['Participants',$s->memberships->count()],['Completed games',$s->matches->where('status','completed')->count()]],
+            'Player Attendance'=>array_merge([['Player','Player ID','Action','Time (Asia/Manila)','Current status']],$attendance),
+            'Game Results'=>array_merge([['Game','Court','Team A','Team B','A score','B score','Winner','Status','Duration seconds','Ended (Asia/Manila)','Reason']],$games),
+            'Player Statistics'=>$this->statRows($stats), 'Leaderboard'=>$this->statRows(app(LeaderboardService::class)->rank($filter),true),
+        ]);
+    }
+    public function leaderboard(StatisticsFilter $filter,User $actor):string { StaffAccess::authorize($actor,true); return $this->write(['Leaderboard'=>$this->statRows(app(LeaderboardService::class)->rank($filter),true)]); }
+    public function player(int $playerId,StatisticsFilter $filter,User $actor):string { StaffAccess::authorize($actor,true); Player::withTrashed()->findOrFail($playerId); return $this->write(['Player Statistics'=>$this->statRows(app(StatisticsService::class)->players($filter)->where('player_id',$playerId))]); }
+    private function statRows($stats,bool $rank=false):array
+    {
+        $head=['Player','Stars','Games','Wins','Losses','Win %','Team points for','Team points against','Differential','Current streak','Longest streak','Sessions','Average team points','Average duration seconds']; if($rank) array_unshift($head,'Rank');
+        $rows=[$head]; foreach($stats as $r) { $row=[$r['player']->full_name,$r['player']->skill_rating,$r['games'],$r['wins'],$r['losses'],$r['win_percentage'],$r['points_for'],$r['points_against'],$r['differential'],$r['current_streak'],$r['longest_streak'],$r['sessions_attended'],$r['average_points'],$r['average_duration']]; if($rank) array_unshift($row,$r['rank']); $rows[]=$row; } return $rows;
+    }
+    private function write(array $sheets):string
+    {
+        $book=new Spreadsheet(); $book->removeSheetByIndex(0);
+        foreach($sheets as $name=>$rows) {
+            $sheet=$book->createSheet(); $sheet->setTitle($name);
+            foreach($rows as $i=>$row) foreach($row as $j=>$value) $sheet->getCell([$j+1,$i+1])->setValueExplicit($value??'',is_int($value)||is_float($value)?DataType::TYPE_NUMERIC:DataType::TYPE_STRING);
+            $sheet->getStyle('1:1')->getFont()->setBold(true); $sheet->freezePane('A2');
+            for($i=1;$i<=count($rows[0]);$i++) $sheet->getColumnDimension(\PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($i))->setWidth($i===1?30:24);
+            $sheet->setAutoFilter($sheet->calculateWorksheetDimension());
+        }
+        $book->setActiveSheetIndex(0); $dir=storage_path('app/reports'); if(!is_dir($dir)) mkdir($dir,0700,true);
+        $path=$dir.'/'.bin2hex(random_bytes(16)).'.xlsx'; (new Xlsx($book))->save($path); $book->disconnectWorksheets(); return $path;
+    }
+    private function date($date):string { return $date?->copy()->timezone('Asia/Manila')->format('Y-m-d H:i:s')??''; }
+}

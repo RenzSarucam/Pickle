@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd" bootstrap="tests/mysql-bootstrap.php" colors="true">
+  <testsuites><testsuite name="MySQL"><directory>tests/Unit</directory><directory>tests/Feature</directory><directory>tests/Concurrency</directory></testsuite></testsuites>
+  <php><env name="APP_ENV" value="testing" force="true"/><env name="DB_CONNECTION" value="mysql" force="true"/><env name="DB_HOST" value="127.0.0.1"/><env name="DB_PORT" value="33076"/><env name="DB_DATABASE" value="pickle_geng_test"/><env name="DB_USERNAME" value="pickle_test"/><env name="CACHE_STORE" value="array"/><env name="SESSION_DRIVER" value="array"/><env name="BCRYPT_ROUNDS" value="4"/><env name="MAIL_MAILER" value="array"/><env name="QUEUE_CONNECTION" value="sync"/></php>
+</phpunit>

@@ -1,0 +1,31 @@
+# QA evidence
+
+Date: December 3, 2026 (Australia/Perth). This is development verification, not a deployment claim.
+
+## Executed checks
+
+- Laravel boots, local Vite production builds succeed, and Composer platform requirements pass with project-local GD enabled.
+- Composer audit returned no advisories/abandoned packages. npm audit returned zero vulnerabilities. Results describe the resolved lockfiles at execution time.
+- Initial MySQL suite: **51 tests, 230 assertions**, including separate-process activation, assignment, duplicate-result, and swap/start races, passed on official MySQL **8.4.13** with InnoDB. The ZIP checksum matched the official download page; mysqld.exe's Oracle America signature was valid. The database is new, local, workspace-owned, and isolated from XAMPP/user databases.
+- Fast suite and final MySQL totals are recorded in IMPLEMENTATION_STATUS after the final run. Counts changed as additional regressions were added; earlier numbers are not represented as the final total.
+- Standalone Playwright with installed Chrome executed **132 route/theme/width combinations**: 11 major routes × dark/light × 375/390/768/1024/1440/1920. All returned HTTP 200 with no page overflow, broken images, or browser errors in that run. Native player and More dialogs opened/closed.
+- Real mobile browser workflow passed: login, illegal 11–10 final score error, legal 11–7 completion, next assignment, next game start, theme persistence after reload, player registration, interactive star selection, and directory search. Only isolated QA fixtures were changed.
+
+## Defects found and resolved
+
+- Skeleton's public-homepage example test conflicted with required authentication; replaced by meaningful auth/page suites.
+- Composer optimized autoload stalled on this workstation; standard PSR autoload completed. Deployment must independently verify optional optimized generation.
+- A score dialog initially resolved the current court game at submission. A regression reproduced an old dialog applying a score after another staff member rotated the court. The dialog now retains a locked original match ID; stale submission rejects without scoring the replacement game.
+- Real browser validation initially closed a native dialog during Livewire morphing. `wire:ignore.self` now preserves the native open attribute while allowing its error contents to refresh. The same browser workflow then passed.
+- Readability review increased operational player names, queue metadata, team/score controls, and light podium text contrast.
+- Windows text rewriting briefly corrupted UTF-8 court-template punctuation; the encoding was repaired and page tests rerun.
+
+## Visual inspection and artifacts
+
+Screenshots and machine-readable browser reports are in ignored `.runtime/screenshots`, `.runtime/browser-report.json`, and `.runtime/browser-workflow.json`. Representative dark/light desktop/mobile screenshots were visually inspected for hierarchy, alignment, scores, queue, honest ties, navigation, and form/dialog states. Contact sheets support review of every major page. Additional screenshots after final UI changes are recorded separately when rerun.
+
+The installed in-app browser skill was inspected, but its required JavaScript execution tool was not exposed. Local Chrome/Playwright was used as the fallback; no claim of in-app inspection is made. Taste marketing-only fullscreen/hero/shader checks conflict with the approved operational dashboard and were not used as completion gates.
+
+## Limits
+
+No production host, HTTPS environment, public deployment, physical phone, or real outdoor screen was available. Automated viewport emulation and human screenshot review do not establish physical outdoor visibility. Production PHP patching, target-host permissions/optimized builds, HTTPS/cookie behavior, backups/restore, and scheduler operation remain deployment responsibilities documented in README.
