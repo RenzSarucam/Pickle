@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "outputDirectory": "public",
   "installCommand": "echo Dependencies are installed by the PHP build hook",
   "buildCommand": "echo Assets are built after Composer by the PHP build hook",
   "functions": {
