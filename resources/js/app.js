@@ -3,10 +3,21 @@ import Chart from 'chart.js/auto';
 import { createIcons, LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
 
 const icons = { LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
-const drawIcons = () => createIcons({ icons });
+let iconFrame = null;
+const drawIcons = () => {
+    if (iconFrame !== null) return;
+    iconFrame = requestAnimationFrame(() => {
+        iconFrame = null;
+        if (document.querySelector('i[data-lucide]')) {
+            createIcons({ icons });
+            // Lucide retains its source attribute; don't replace existing SVGs again.
+            document.querySelectorAll('svg[data-lucide]').forEach(svg => svg.removeAttribute('data-lucide'));
+        }
+    });
+};
 document.addEventListener('DOMContentLoaded', drawIcons);
 document.addEventListener('livewire:navigated', drawIcons);
-document.addEventListener('livewire:init', () => window.Livewire.hook('morph.updated', () => queueMicrotask(drawIcons)));
+document.addEventListener('livewire:init', () => window.Livewire.hook('morph.updated', drawIcons));
 const duration = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
 window.sessionTimer = (startAt, endAt, serverNow) => ({
     display: duration(endAt - serverNow), elapsed: duration(serverNow - startAt), progress: 0, warning: '', interval: null,

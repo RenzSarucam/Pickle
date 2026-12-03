@@ -29,4 +29,6 @@ The installed in-app browser skill was inspected, but its required JavaScript ex
 
 ## Limits
 
+The original limits below describe the initial V1 QA. Subsequent Supabase/Vercel deployment evidence and December 3 operational-polish checks are recorded in `docs/superpowers/plans/2026-12-03-operational-polish.md` and `docs/SUPABASE_VERCEL_REVIEW.md`.
+
 No production host, HTTPS environment, public deployment, physical phone, or real outdoor screen was available. Automated viewport emulation and human screenshot review do not establish physical outdoor visibility. Production PHP patching, target-host permissions/optimized builds, HTTPS/cookie behavior, backups/restore, and scheduler operation remain deployment responsibilities documented in README.

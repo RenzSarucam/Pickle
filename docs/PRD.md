@@ -423,7 +423,7 @@ Defaults:
 - Four players per court.
 - Two players per team.
 - Target score: 11.
-- Win by two: enabled.
+- Win by two: disabled for new sessions (owner-approved change, December 3, 2026). First to the target wins; 11–10, 15–14, and 21–20 are valid. The creation UI uses this rule without a win-by-two toggle or score-cap controls. Existing stored match rules remain authoritative; the win-by-two examples below document legacy snapshots.
 - Balanced Skill Shuffle.
 
 Support 11, 15, and 21-point games.

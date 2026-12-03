@@ -30,12 +30,6 @@ class SessionCreator extends Component
 
     public int $targetScore = 11;
 
-    public bool $winByTwo = true;
-
-    public bool $capAllowsOne = false;
-
-    public $scoreCap = null;
-
     public function mount(): void
     {
         $this->sessionDate = now('Asia/Manila')->format('Y-m-d');
@@ -49,8 +43,8 @@ class SessionCreator extends Component
 
     public function save(): void
     {
-        $this->validate(['hours' => 'integer|between:0,24', 'minutes' => 'integer|between:0,59', 'scoreCap' => 'nullable|integer|min:11|max:999']);
-        $s = app(OpenPlaySessionService::class)->create(['name' => $this->name, 'venue_name' => $this->venue, 'session_date' => $this->sessionDate, 'start_time' => $this->startTime, 'duration_minutes' => $this->hours * 60 + $this->minutes, 'court_count' => $this->courtCount, 'target_score' => $this->targetScore, 'win_by_two' => $this->winByTwo, 'score_cap' => $this->scoreCap ?: null, 'cap_allows_one_point_win' => $this->capAllowsOne, 'shuffle_mode' => $this->shuffleMode, 'notes' => $this->notes, 'court_names' => array_values(array_filter(array_map('trim', explode("\n", $this->courtNames))))], auth()->user());
+        $this->validate(['hours' => 'integer|between:0,24', 'minutes' => 'integer|between:0,59']);
+        $s = app(OpenPlaySessionService::class)->create(['name' => $this->name, 'venue_name' => $this->venue, 'session_date' => $this->sessionDate, 'start_time' => $this->startTime, 'duration_minutes' => $this->hours * 60 + $this->minutes, 'court_count' => $this->courtCount, 'target_score' => $this->targetScore, 'win_by_two' => false, 'score_cap' => null, 'cap_allows_one_point_win' => false, 'shuffle_mode' => $this->shuffleMode, 'notes' => $this->notes, 'court_names' => array_values(array_filter(array_map('trim', explode("\n", $this->courtNames))))], auth()->user());
         session()->flash('notice', 'Session draft created. Start it when your community is ready.');
         $this->redirect('/');
     }

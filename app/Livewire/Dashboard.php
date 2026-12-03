@@ -79,10 +79,10 @@ class Dashboard extends Component
 
     public function render()
     {
-        $session = OpenPlaySession::whereIn('status', ['active', 'closing'])->with(['courts.activeMatch.game.participants.player', 'memberships'])->first();
+        $session = OpenPlaySession::whereIn('status', ['active', 'closing'])->with(['courts', 'memberships'])->first();
         $counts = $session ? $session->memberships->countBy('status') : collect();
         $filter = $session ? new StatisticsFilter('current_session', $session->id) : new StatisticsFilter;
 
-        return view('livewire.dashboard', ['session' => $session, 'counts' => $counts, 'playerCount' => Player::where('is_active', true)->count(), 'drafts' => OpenPlaySession::where('status', 'draft')->latest()->get(), 'rankings' => app(LeaderboardService::class)->rank($filter), 'recentGames' => GameMatch::with(['court', 'participants.player'])->where('status', 'completed')->latest('ended_at')->limit(5)->get(), 'previous' => OpenPlaySession::where('status', 'completed')->latest('ended_at')->first()])->layout('components.layouts.app',['title' => request()->routeIs('open-play') ? 'Open Play' : 'Session overview']);
+        return view('livewire.dashboard', ['session' => $session, 'counts' => $counts, 'playerCount' => Player::where('is_active', true)->count(), 'drafts' => OpenPlaySession::where('status', 'draft')->latest()->get(), 'rankings' => app(LeaderboardService::class)->rank($filter), 'recentGames' => GameMatch::with(['court', 'participants.player'])->where('status', 'completed')->latest('ended_at')->limit(5)->get(), 'previous' => OpenPlaySession::where('status', 'completed')->latest('ended_at')->first()])->layout('components.layouts.app', ['title' => request()->routeIs('open-play') ? 'Open Play' : 'Session overview']);
     }
 }

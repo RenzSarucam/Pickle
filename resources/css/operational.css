@@ -1,0 +1,53 @@
+/* Consistent action spacing and aligned rows across operational screens. */
+.button,
+.page-heading > .button,
+.session-tools .button,
+.court-footer > .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    line-height: 1.4;
+}
+.button > .icon { width: 18px; height: 18px; flex: 0 0 18px; }
+.inline-actions, .player-card-actions { gap: 10px; }
+.text-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.courts-grid, .players-grid { align-items: stretch; }
+.court-card { display: flex; flex-direction: column; align-self: stretch; height: 100%; }
+.court-footer { margin-top: auto; gap: 10px; }
+.court-footer > .text-button { margin: 0; }
+.court-team { min-width: 0; }
+.court-player > span { min-width: 0; }
+.court-player a { overflow-wrap: anywhere; }
+.player-card { display: flex; flex-direction: column; }
+.player-card h2 { min-height: 2.8em; line-height: 1.4; }
+.player-card .nickname { min-height: 1.5em; }
+.player-card-actions { display: block; margin-top: auto; padding-top: 16px; }
+.player-attendance-actions, .player-admin-actions {
+    display: flex; align-items: stretch; gap: 8px; min-height: 44px;
+}
+.player-attendance-actions + .player-admin-actions { margin-top: 10px; }
+.player-attendance-actions > .button { flex: 1; min-width: 0; }
+.player-admin-actions > .text-button { flex: 1; justify-content: center; }
+.player-attendance-actions > .text-button { justify-content: center; }
+.player-card > .stars { margin-bottom: 18px; }
+.summary-grid { align-items: stretch; }
+.summary-grid > .panel { min-width: 0; height: 100%; }
+.sidebar-account {
+    display: flex; align-items: center; gap: 10px;
+    padding: 16px 0; margin: 8px 0 20px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: 12px;
+}
+.sidebar-account > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sidebar-account small { display: block; color: var(--muted); margin-top: 4px; }
+.sidebar-account .icon-button { border: 0; }
+.request-status { color: var(--muted); font-size: 12px; }
+.court-card > .request-status { padding: 0 15px 12px; }
+button[disabled] { cursor: wait; opacity: .65; }
+@media (max-width: 600px) {
+    .player-card-actions { gap: 8px; }
+    .player-card-actions .text-button { padding-inline: 4px; }
+    .player-attendance-actions > .button { width: auto; padding-inline: 6px; }
+    .court-footer > .button { padding: 11px 14px; }
+}

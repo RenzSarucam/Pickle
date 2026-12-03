@@ -17,7 +17,7 @@ class OpenPlaySessionService
     public function create(array $input, User $actor): OpenPlaySession
     {
         StaffAccess::authorize($actor);
-        $input = array_merge(['duration_minutes' => 180, 'court_count' => 3, 'target_score' => 11, 'win_by_two' => true, 'shuffle_mode' => 'balanced', 'cap_allows_one_point_win' => false], $input);
+        $input = array_merge(['duration_minutes' => 180, 'court_count' => 3, 'target_score' => 11, 'win_by_two' => false, 'shuffle_mode' => 'balanced', 'cap_allows_one_point_win' => false], $input);
         $data = Validator::make($input, ['name' => 'required|string|max:150', 'venue_name' => 'nullable|string|max:150', 'session_date' => 'required|date_format:Y-m-d', 'start_time' => 'required|date_format:H:i', 'duration_minutes' => 'required|integer|between:1,1440', 'court_count' => 'required|integer|between:1,50', 'target_score' => ['required', 'integer', Rule::in([11, 15, 21])], 'win_by_two' => 'boolean', 'score_cap' => 'nullable|integer|gte:target_score|max:999', 'cap_allows_one_point_win' => 'boolean', 'shuffle_mode' => ['required', Rule::in(['random', 'balanced', 'similar'])], 'notes' => 'nullable|string|max:3000', 'court_names' => 'sometimes|array|max:50', 'court_names.*' => 'nullable|string|max:80'])->validate();
         $names = $data['court_names'] ?? [];
         unset($data['court_names']);

@@ -132,7 +132,14 @@ class CourtCard extends Component
     {
         $court = Court::with('activeMatch.game.participants.player')->findOrFail($this->courtId);
         $game = $court->activeMatch?->game;
+        // Reuse current participants; load an older result only while its dialog is open.
+        $resultGame = $this->showResult && $this->resultMatchId && $this->resultMatchId !== $game?->id
+            ? GameMatch::with('participants.player')->find($this->resultMatchId)
+            : $game;
+        $replacements = $this->showSwap
+            ? Player::whereIn('id', SessionPlayer::where('session_id', $court->session_id)->whereIn('status', ['waiting', 'assigned'])->select('player_id'))->orderBy('full_name')->get()
+            : collect();
 
-        return view('livewire.court-card', ['court' => $court, 'game' => $game, 'resultGame' => $this->resultMatchId ? GameMatch::with('participants.player')->find($this->resultMatchId) : $game, 'replacements' => Player::whereIn('id', SessionPlayer::where('session_id', $court->session_id)->whereIn('status', ['waiting', 'assigned'])->select('player_id'))->orderBy('full_name')->get()]);
+        return view('livewire.court-card', compact('court', 'game', 'resultGame', 'replacements'));
     }
 }
