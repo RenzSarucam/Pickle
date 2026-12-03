@@ -1,24 +1,26 @@
 ﻿# Implementation status
 
-Updated: December 3, 2026 (Australia/Perth).
+Updated: December 3, 2026 (Australia/Perth). Design, plan, and Native execution approved.
 
-Design, plan, and Native execution are approved. The application is implemented in the requested directory. Final independent review and post-fix verification remain in progress; no public deployment is claimed.
+The Version 1 application is implemented and verified locally in the requested directory. Independent review findings were reproduced and fixed. Two documented minor issues remain. No public deployment is claimed.
 
-| Phase | Implementation | Evidence |
+| Phase | Status | Executed evidence |
 | --- | --- | --- |
-| Foundation | Laravel 12.75, Livewire 4.4, PHP session auth, roles, interactive admin, schema, design shell | Health/auth/schema/platform checks passed; Vite build passed |
-| Players | Directory, validation/stars, photos, archive, duplicate warnings, attendance/rest/reentry | Service and real Livewire tests passed |
-| Open Play | Draft/start/close lifecycle, courts, all shuffle modes, queue, automatic assignments, swaps/reshuffle | Four required capacity cases passed; MySQL process races passed |
-| Results | Final score/caps, rotation, abandonment, audited admin corrections, original-game dialog binding | Legal/illegal score matrix, rotation and stale-dialog regressions passed |
-| Timer | Persisted end, countdown/warnings, extensions, scheduler, expiration/finalization | Frozen-clock and stale-start tests passed |
-| Statistics | Profiles/charts, completed-game metrics, filters, shared-rank podium | Statistics/Manila-boundary tests and populated-page rendering passed |
-| Reports/settings | Histories/details, formatted real XLSX, staff/defaults/logo/theme | Workbook content/typing, authorization, uploads, preferences passed |
-| QA | SQLite/MySQL suites, browser matrix, actual mobile workflow, docs | Latest fast suite before added acceptance fixture: 60 tests / 259 assertions passed; initial MySQL 51 / 230 passed. Final totals pending rerun |
-| Independent review | Pending | One fresh final reviewer will inspect source, PRD, plan, and evidence |
-| Deployment | Not performed | Compatible target host/HTTPS/scheduler/backup restoration are documented |
+| Foundation | Implemented | Laravel/Livewire, schema, staff auth/roles/admin, local PHP setup; health/auth/schema/platform checks passed |
+| Players | Implemented | Registration/stars/photos/search/archive, duplicate warning, attendance/rest/reentry/bulk/quick registration; service/UI tests passed |
+| Open Play | Implemented | Sessions/courts, three shuffle modes, shared queue, assignments/swaps/reshuffle; all required capacity cases and MySQL races passed |
+| Results | Implemented | Legal final scoring/caps, independent rotation, abandonment, admin audit corrections, stale UI safety; tests and actual browser workflow passed |
+| Timer | Implemented | Persisted end/countdown, warnings/extensions/closing/finalization; frozen-clock tests passed, scheduler registered every minute |
+| Statistics | Implemented | Profiles/charts, all metrics/filters, exact shared ranks/podium; statistics/Manila-boundary tests passed |
+| Reports/settings | Implemented | Histories/details, actual formatted XLSX, snapshot consistency, staff/defaults/logo/theme; tests passed |
+| QA | Verified locally | SQLite 72 tests / 311 assertions; MySQL 74 / 344; browser matrix 132 combinations; mobile workflow, Vite build, platform/manifest validation and audits passed |
+| Independent review | Findings remediated | Critical/Important defects reproduced and fixed in one batch; full suites green; no second review claimed |
+| Deployment | Not performed | Target host/HTTPS/scheduler uptime/backup restoration/physical outdoor screen checks remain documented responsibilities |
 
-Browser QA captured 132 page/theme/width combinations and reported zero page overflow, broken images, or browser errors. Real mobile login/scoring/rotation/start/theme persistence/player registration/rating/search passed. A final screenshot pass follows readability and modal fixes. The in-app browser execution tool was unavailable; standalone Chrome/Playwright was used.
+Browser inspection used standalone Chrome/Playwright because the in-app JavaScript tool was unavailable. Both themes were tested at 375, 390, 768, 1024, 1440, and 1920 pixels. Representative page/dialog screenshots and full contact sheets were visually reviewed. Artifacts remain in ignored .runtime.
 
-MySQL 8.4.13 was downloaded from the official source, checksum/signature verified, initialized in a new ignored workspace directory, and started on localhost:33076 with generated credentials. No existing XAMPP/user databases were accessed. Fast tests use SQLite :memory:. QA preview uses a separate ignored SQLite database with explicit fictional fixtures. No fictional data is seeded automatically into the regular application.
+MySQL 8.4.13 was obtained from the official source and checksum/signature verified. Each MySQL test run provisions a new workspace-owned database without deleting old records. QA uses a separate ignored SQLite database; ordinary default seeding creates no fictional data or staff credentials. All test/QA migration entry points validate the effective connection before writes. No existing XAMPP/user database was accessed.
 
-See QA_REPORT.md for observed defects and verification limits, EXECUTION_LEDGER.md for decisions, TESTING.md for commands, and README.md for installation/startup/admin/deployment/backup instructions. Source has not yet been claimed production-ready.
+Deferred minors: a rejected player-photo edit may leave a validated orphan file; the standalone Queue page needs reload after a session switch. See FINAL_REVIEW.md for details.
+
+Start/setup/admin/deployment/backup: README.md. Full delivery report: FINAL_REPORT.md. Commands/evidence: TESTING.md and QA_REPORT.md. Decisions and test-first evidence: EXECUTION_LEDGER.md.

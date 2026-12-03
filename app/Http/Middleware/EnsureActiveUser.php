@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -9,10 +10,14 @@ class EnsureActiveUser
 {
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->user()?->is_active || !in_array($request->user()?->role,['admin','facilitator'],true)) {
-            Auth::logout(); $request->session()->invalidate(); $request->session()->regenerateToken();
+        if (! $request->user()?->is_active || ! in_array($request->user()?->role, ['admin', 'facilitator'], true)) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
             return redirect()->route('login');
         }
+
         return $next($request);
     }
 }

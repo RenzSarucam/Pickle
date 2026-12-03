@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -10,22 +11,34 @@ use Illuminate\Validation\ValidationException;
 
 class SessionController extends Controller
 {
-    public function create() { return view('auth.login'); }
+    public function create()
+    {
+        return view('auth.login');
+    }
+
     public function store(Request $request)
     {
-        $data = $request->validate(['email'=>'required|email','password'=>'required|string']);
+        $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
         $key = Str::lower($data['email']).'|'.$request->ip();
-        if (RateLimiter::tooManyAttempts($key,5)) throw ValidationException::withMessages(['email'=>'Too many attempts. Try again in a minute.']);
-        if (!Auth::attempt([...$data,'is_active'=>true],$request->boolean('remember'))) {
-            RateLimiter::hit($key,60);
-            throw ValidationException::withMessages(['email'=>'These credentials are invalid or the account is inactive.']);
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            throw ValidationException::withMessages(['email' => 'Too many attempts. Try again in a minute.']);
         }
-        RateLimiter::clear($key); $request->session()->regenerate();
+        if (! Auth::attempt([...$data, 'is_active' => true], $request->boolean('remember'))) {
+            RateLimiter::hit($key, 60);
+            throw ValidationException::withMessages(['email' => 'These credentials are invalid or the account is inactive.']);
+        }
+        RateLimiter::clear($key);
+        $request->session()->regenerate();
+
         return redirect()->intended('/');
     }
+
     public function destroy(Request $request)
     {
-        Auth::logout(); $request->session()->invalidate(); $request->session()->regenerateToken();
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }

@@ -2,7 +2,12 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsureActiveUser;
+use App\Support\NativeRandomSource;
+use App\Support\RandomSource;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -12,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
-        $this->app->bind(\App\Support\RandomSource::class, \App\Support\NativeRandomSource::class);
+        $this->app->bind(RandomSource::class, NativeRandomSource::class);
     }
 
     /**
@@ -21,8 +26,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
-        \Illuminate\Support\Facades\Gate::define('operate', fn ($user) => $user->is_active && in_array($user->role,['admin','facilitator'],true));
-        \Illuminate\Support\Facades\Gate::define('manage', fn ($user) => $user->is_active && $user->role === 'admin');
-        \Livewire\Livewire::addPersistentMiddleware([\App\Http\Middleware\EnsureActiveUser::class]);
+        Gate::define('operate', fn ($user) => $user->is_active && in_array($user->role, ['admin', 'facilitator'], true));
+        Gate::define('manage', fn ($user) => $user->is_active && $user->role === 'admin');
+        Livewire::addPersistentMiddleware([EnsureActiveUser::class]);
     }
 }

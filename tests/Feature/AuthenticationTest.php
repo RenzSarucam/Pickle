@@ -12,9 +12,9 @@ class AuthenticationTest extends TestCase
 
     public function test_staff_can_login_and_logout(): void
     {
-        foreach (['admin','facilitator'] as $role) {
-            $user = User::factory()->create(['role'=>$role,'is_active'=>true]);
-            $this->post('/login', ['email'=>$user->email,'password'=>'password'])->assertRedirect('/');
+        foreach (['admin', 'facilitator'] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true]);
+            $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/');
             $this->assertAuthenticatedAs($user);
             $this->post('/logout')->assertRedirect('/login');
             $this->assertGuest();
@@ -25,14 +25,14 @@ class AuthenticationTest extends TestCase
     {
         $this->get('/')->assertRedirect('/login');
         $this->get('/register')->assertNotFound();
-        $user = User::factory()->create(['is_active'=>false]);
-        $this->post('/login', ['email'=>$user->email,'password'=>'password'])->assertSessionHasErrors('email');
+        $user = User::factory()->create(['is_active' => false]);
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertSessionHasErrors('email');
         $this->assertGuest();
     }
 
     public function test_deactivated_staff_lose_existing_access(): void
     {
-        $user = User::factory()->create(['is_active'=>false]);
+        $user = User::factory()->create(['is_active' => false]);
         $this->actingAs($user)->get('/')->assertRedirect('/login');
         $this->assertGuest();
     }

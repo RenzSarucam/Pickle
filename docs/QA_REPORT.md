@@ -7,7 +7,7 @@ Date: December 3, 2026 (Australia/Perth). This is development verification, not 
 - Laravel boots, local Vite production builds succeed, and Composer platform requirements pass with project-local GD enabled.
 - Composer audit returned no advisories/abandoned packages. npm audit returned zero vulnerabilities. Results describe the resolved lockfiles at execution time.
 - Initial MySQL suite: **51 tests, 230 assertions**, including separate-process activation, assignment, duplicate-result, and swap/start races, passed on official MySQL **8.4.13** with InnoDB. The ZIP checksum matched the official download page; mysqld.exe's Oracle America signature was valid. The database is new, local, workspace-owned, and isolated from XAMPP/user databases.
-- Fast suite and final MySQL totals are recorded in IMPLEMENTATION_STATUS after the final run. Counts changed as additional regressions were added; earlier numbers are not represented as the final total.
+- Final fast suite: **72 tests, 311 assertions passed**. Final fresh MySQL suite: **74 tests, 344 assertions passed**, including report snapshot consistency and both assigned/waiting swap/start races.
 - Standalone Playwright with installed Chrome executed **132 route/theme/width combinations**: 11 major routes × dark/light × 375/390/768/1024/1440/1920. All returned HTTP 200 with no page overflow, broken images, or browser errors in that run. Native player and More dialogs opened/closed.
 - Real mobile browser workflow passed: login, illegal 11–10 final score error, legal 11–7 completion, next assignment, next game start, theme persistence after reload, player registration, interactive star selection, and directory search. Only isolated QA fixtures were changed.
 
@@ -19,6 +19,7 @@ Date: December 3, 2026 (Australia/Perth). This is development verification, not 
 - Real browser validation initially closed a native dialog during Livewire morphing. `wire:ignore.self` now preserves the native open attribute while allowing its error contents to refresh. The same browser workflow then passed.
 - Readability review increased operational player names, queue metadata, team/score controls, and light podium text contrast.
 - Windows text rewriting briefly corrupted UTF-8 court-template punctuation; the encoding was repaired and page tests rerun.
+- Independent review found critical test-target isolation and several stale action/atomicity/date/report consistency issues. Each consequential finding was reproduced against harmless fixtures, fixed, and verified by the full suites. FINAL_REVIEW.md records the findings and remediation. Two minor issues are explicitly deferred.
 
 ## Visual inspection and artifacts
 

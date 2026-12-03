@@ -1,9 +1,10 @@
 <?php
 
-\Illuminate\Support\Facades\Schedule::command('pickle:reconcile-sessions')->everyMinute()->withoutOverlapping();
+Schedule::command('pickle:reconcile-sessions')->everyMinute()->withoutOverlapping();
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

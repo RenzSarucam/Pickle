@@ -17,13 +17,15 @@ npm.cmd audit
 
 `phpunit.mysql.xml` includes unit, feature, and concurrency tests. It requires a configured MySQL database ending in `_test`, with the schema migrated first. `tests/mysql-bootstrap.php` refuses other names/drivers and prevents automatic schema resets: fast tests run in transactions against the pre-migrated test schema; process races use committed fixtures and clean up through domain operations.
 
-Set DB_CONNECTION=mysql, DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD privately, APP_ENV=testing, and run ordinary `php artisan migrate --force` on a new isolated test database. Then:
+Set DB_CONNECTION=mysql, DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD privately, APP_ENV=testing, and migrate a new permitted test database through `php tools/mysql-migrate.php`. This helper checks the effective connection and refuses cached/redirected configuration before migrating. Then:
 
 ```powershell
 php vendor/phpunit/phpunit/phpunit --configuration phpunit.mysql.xml
 ```
 
-The local portable MySQL credentials generated for this session are ignored in `.runtime/mysql-credentials.json`. `tools/test-mysql.ps1` loads them without printing them and runs the migration/suite. Do not copy those credentials into production. No existing XAMPP databases were accessed. `tools/mysql-setup.php` creates only the local bootstrap SQL; starting the portable server is an explicit development operation, not a system service.
+The local portable MySQL credentials generated for this session are ignored in `.runtime/mysql-credentials.json`. `tools/test-mysql.ps1` loads them without printing them, verifies the server's data directory belongs to this workspace, provisions a brand-new `pickle_<random>_test` database, and runs guarded migrations/the suite. It never deletes an old database. Reusing a database would retain committed concurrency fixtures, so each full run gets a new one. Do not copy those credentials into production. No existing XAMPP databases were accessed. `tools/mysql-setup.php` creates only the local bootstrap SQL; starting the portable server is an explicit development operation, not a system service.
+
+All PHPUnit application bootstraps, QA setup, MySQL migration helpers, and race workers verify the effective parsed connection before queries or migrations. The fast suite requires SQLite `:memory:`. MySQL guards accept only `pickle_geng_test` or the generated `pickle_<16 hex characters>_test`, matching the explicit host/port. Tests neutralize DB_URL and use a separate config-cache path; an active/unexpected cache fails closed. Guard tests use harmless sentinel configurations and assert no query occurs.
 
 Concurrency tests start two PHP processes with separate connections and a readiness barrier. Races exercise activation, assignment, duplicate final score, and swap versus start. Assertions inspect persisted reservations, participant uniqueness, one completion/rotation, and finalization.
 
