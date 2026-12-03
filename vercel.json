@@ -7,7 +7,7 @@
     "api/index.php": {
       "runtime": "vercel-php@0.8.0",
       "maxDuration": 60,
-      "excludeFiles": ["node_modules/**", "tests/**", "docs/**", "tools/**", ".git/**", ".runtime/**", ".cache/**", ".env", ".env.*", "storage/**", "public/hot", "public/storage/**"]
+      "excludeFiles": "{node_modules/**,tests/**,docs/**,tools/**,.git/**,.runtime/**,.cache/**,.env,.env.*,storage/**,public/hot,public/storage/**}"
     }
   },
   "routes": [
