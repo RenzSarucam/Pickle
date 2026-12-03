@@ -17,7 +17,31 @@ window.sessionTimer = (startAt, endAt, serverNow) => ({
     }, destroy() { clearInterval(this.interval); },
 });
 window.gameClock = (startAt, serverNow) => ({ display: duration(serverNow - startAt), interval: null, start() { const offset = serverNow - Date.now(); this.interval = setInterval(() => { this.display = duration(Date.now() + offset - startAt); }, 1000); }, destroy() { clearInterval(this.interval); } });
+const applyChartTheme = (chart) => {
+    const tokens = getComputedStyle(document.documentElement);
+    const green = tokens.getPropertyValue('--green').trim();
+    const blue = tokens.getPropertyValue('--blue').trim();
+    const muted = tokens.getPropertyValue('--muted').trim();
+    chart.data.datasets.forEach(dataset => {
+        if (chart.config.type === 'line') dataset.borderColor = green;
+        else dataset.backgroundColor = [green, blue];
+    });
+    chart.options.plugins.legend.labels.color = muted;
+    if (chart.config.type === 'line') {
+        chart.options.scales.x.ticks.color = muted;
+        chart.options.scales.y.ticks.color = muted;
+    }
+    chart.update('none');
+};
+document.addEventListener('pickle-theme-changed', () => {
+    document.querySelectorAll('canvas').forEach(canvas => {
+        const chart = Chart.getChart(canvas);
+        if (chart) applyChartTheme(chart);
+    });
+});
 window.pickleChart = (canvas, type, data) => {
     Chart.getChart(canvas)?.destroy();
-    return new Chart(canvas, { type, data, options: { responsive: true, maintainAspectRatio: false, animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 200 }, plugins: { legend: { display: type === 'doughnut', labels: { color: '#94a3b8', usePointStyle: true, padding: 20 } } }, ...(type === 'line' ? { scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: '#33415566' } }, x: { ticks: { color: '#94a3b8', maxTicksLimit: 5 }, grid: { display: false } } } } : { cutout: '76%' }) } });
+    const chart = new Chart(canvas, { type, data, options: { responsive: true, maintainAspectRatio: false, animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 200 }, plugins: { legend: { display: type === 'doughnut', labels: { color: '#94a3b8', usePointStyle: true, padding: 20 } } }, ...(type === 'line' ? { scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: '#33415566' } }, x: { ticks: { color: '#94a3b8', maxTicksLimit: 5 }, grid: { display: false } } } } : { cutout: '76%' }) } });
+    applyChartTheme(chart);
+    return chart;
 };

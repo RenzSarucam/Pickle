@@ -31,8 +31,8 @@ Taste's marketing layout/effects defaults were excluded where they conflict with
 
 | Check | Result |
 | --- | --- |
-| `php artisan test` | **72 passed, 311 assertions** on isolated SQLite memory database |
-| Fresh isolated MySQL full suite | **74 passed, 344 assertions** on MySQL 8.4.13/InnoDB |
+| `php artisan test` | **75 passed, 319 assertions** on isolated SQLite memory database |
+| Fresh isolated MySQL full suite | **77 passed, 352 assertions** on MySQL 8.4.13/InnoDB |
 | Concurrency | Separate processes raced activation, assignment, duplicate completion, waiting replacement/start, assigned cross-court swap/start, and correction versus XLSX snapshot |
 | `npm.cmd run build` | Passed; compiled CSS, JavaScript, fonts and Vite manifest |
 | Composer platform requirements | Passed with local GD enabled |
@@ -65,4 +65,4 @@ Deploy to a supported, patched PHP host with MySQL/InnoDB, HTTPS, public/ docume
 
 No target host was supplied, so HTTPS behavior, production scheduler uptime, real backup restoration, physical phone/outdoor readability, and target optimized autoload performance are not claimed verified. Optimized Composer generation stalled locally; standard PSR autoload completed.
 
-Two deferred minors remain: rejected player edits can leave a validated orphan image, and the standalone Queue page needs a reload after the current session changes. These do not bypass game/session safety checks. See FINAL_REVIEW.md for the reviewed findings, all fixes, decisions/costs, exclusions, and deferred issues.
+Both minor review findings were also fixed: rejected photo saves clean up newly stored images, and the standalone Queue page automatically follows session changes. No reported review finding remains deferred. See FINAL_REVIEW.md for the reviewed findings, fixes, decisions/costs, and deployment verification exclusions.

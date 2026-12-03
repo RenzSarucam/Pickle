@@ -7,6 +7,7 @@ use App\Models\Player;
 use App\Services\AttendanceService;
 use App\Services\PlayerService;
 use App\Services\StaffAccess;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -74,16 +75,26 @@ class PlayerManager extends Component
 
     public function save(): void
     {
+        StaffAccess::authorize(auth()->user(), $this->editingId !== null);
         $data = ['full_name' => $this->fullName, 'nickname' => $this->nickname, 'skill_rating' => $this->skillRating, 'notes' => $this->notes];
-        if ($this->photo) {
-            $this->validate(['photo' => 'image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=4096,max_height=4096']);
-            $data['profile_photo'] = $this->photo->store('players', 'public');
-        }
-        $service = app(PlayerService::class);
-        if ($this->editingId) {
-            $service->update($this->editingId, $data, auth()->user());
-        } else {
-            $service->create($data, auth()->user());
+        $storedPath = null;
+        try {
+            if ($this->photo) {
+                $this->validate(['photo' => 'image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=4096,max_height=4096']);
+                $storedPath = $this->photo->store('players', 'public');
+                $data['profile_photo'] = $storedPath;
+            }
+            $service = app(PlayerService::class);
+            if ($this->editingId) {
+                $service->update($this->editingId, $data, auth()->user());
+            } else {
+                $service->create($data, auth()->user());
+            }
+        } catch (\Throwable $error) {
+            if ($storedPath) {
+                Storage::disk('public')->delete($storedPath);
+            }
+            throw $error;
         }
         $this->showForm = false;
         $this->reset(['fullName', 'nickname', 'notes', 'editingId', 'photo']);
@@ -111,6 +122,6 @@ class PlayerManager extends Component
         $players = Player::query()->when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('full_name', 'like', '%'.$this->search.'%')->orWhere('nickname', 'like', '%'.$this->search.'%')))->when($this->skill, fn ($q) => $q->where('skill_rating', $this->skill))->when($this->status !== 'all', fn ($q) => $q->where('is_active', $this->status === 'active'))->orderBy('full_name')->paginate(16);
         $session = OpenPlaySession::whereIn('status', ['active', 'closing'])->first();
 
-        return view('livewire.player-manager', ['players' => $players, 'session' => $session, 'members' => $session ? $session->memberships->keyBy('player_id') : collect(), 'duplicate' => $this->fullName !== '' && Player::where('full_name', trim($this->fullName))->when($this->editingId, fn ($q) => $q->where('id', '!=', $this->editingId))->exists()])->layout('components.layouts.app',['title' => 'Players']);
+        return view('livewire.player-manager', ['players' => $players, 'session' => $session, 'members' => $session ? $session->memberships->keyBy('player_id') : collect(), 'duplicate' => $this->fullName !== '' && Player::where('full_name', trim($this->fullName))->when($this->editingId, fn ($q) => $q->where('id', '!=', $this->editingId))->exists()])->layout('components.layouts.app', ['title' => 'Players']);
     }
 }

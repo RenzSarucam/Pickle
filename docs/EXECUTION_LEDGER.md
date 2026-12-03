@@ -21,7 +21,7 @@ Plan and Native execution approved December 3, 2026. Scope remains the complete 
 
 ## Completion evidence
 
-All 15 plan deliverables are implemented locally. Detailed step file organization was adapted into behavior-focused suites; the phase matrix in IMPLEMENTATION_STATUS and actual tests are authoritative for completion. Local commits preserve implementation and remediation. Final results: SQLite 72/311; MySQL 74/344; build/platform/manifest validation passed; audits reported zero issues. Browser matrix 132 combinations and real mobile workflow passed; screenshots/contact sheets were inspected.
+All 15 plan deliverables are implemented locally. Detailed step file organization was adapted into behavior-focused suites; the phase matrix in IMPLEMENTATION_STATUS and actual tests are authoritative for completion. Local commits preserve implementation and remediation. Final results: SQLite 75/319; MySQL 77/352; build/platform/manifest validation passed; audits reported zero issues. Browser matrix 132 combinations and real mobile workflow passed; screenshots/contact sheets were inspected.
 
 The independent reviewer rejected the first implementation commit for consequential safety/stale-action/consistency issues. StaleActionTest and ReviewRegressionTest first reproduced the defects; guarded database entry points, original session/match/intent binding, atomic quick registration, fresh participant identities, consistent date scopes, and report snapshot locking fixed them. ReportSnapshotTest reproduced split workbook winners on separate MySQL connections before the snapshot fix and then passed. No second review is claimed.
 
@@ -32,7 +32,10 @@ Ruling: QA/test bootstraps reject mismatched effective parsed connections and ca
 Ruling: Keep the new repository branch locally without a merge/push/PR. There is no existing base branch or remote to integrate with. Cost if wrong: the user must choose a remote/integration destination later.
 
 Final: fixed critical database-target isolation and all Important review findings — targeted RED→GREEN regressions plus full green SQLite/MySQL suites. Additional closing-extension duration regression also RED→GREEN.
-Final: minor (deferred): rejected player photo edits can leave validated orphaned images on the public disk.
-Final: minor (deferred): standalone Queue needs reload when the current session changes.
+Ruling: the user's explicit instruction to fix verified problems authorizes resolving both minor findings rather than applying the execution skill's default deferral. Cost if wrong: extra verification effort; no new scope or external side effect.
+Final: minor (resolved): authorize before photo storage; clean up stored images on rejected saves. DeliveryPolishTest first reproduced both orphan cases, then passed.
+Final: minor (resolved): standalone Queue polls/rebinds by current session. DeliveryPolishTest first reproduced stale mounting, then passed without reload.
 
 Deployment/HTTPS/physical devices/backup restoration remain target-specific verification responsibilities. All review exclusions and decisions are collected in FINAL_REVIEW.md and FINAL_REPORT.md.
+
+Final visual refinement: 44px minimum widths for compact text/queue/pagination controls; chart datasets and labels now use the active theme tokens and update on theme change. Production asset build and the browser matrix were rerun for these changes.

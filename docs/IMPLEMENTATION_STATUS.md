@@ -1,8 +1,8 @@
-﻿# Implementation status
+# Implementation status
 
 Updated: December 3, 2026 (Australia/Perth). Design, plan, and Native execution approved.
 
-The Version 1 application is implemented and verified locally in the requested directory. Independent review findings were reproduced and fixed. Two documented minor issues remain. No public deployment is claimed.
+The Version 1 application is implemented and verified locally in the requested directory. Independent review findings were reproduced and fixed. All reported review findings, including minor issues, are resolved. No public deployment is claimed.
 
 | Phase | Status | Executed evidence |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The Version 1 application is implemented and verified locally in the requested d
 | Timer | Implemented | Persisted end/countdown, warnings/extensions/closing/finalization; frozen-clock tests passed, scheduler registered every minute |
 | Statistics | Implemented | Profiles/charts, all metrics/filters, exact shared ranks/podium; statistics/Manila-boundary tests passed |
 | Reports/settings | Implemented | Histories/details, actual formatted XLSX, snapshot consistency, staff/defaults/logo/theme; tests passed |
-| QA | Verified locally | SQLite 72 tests / 311 assertions; MySQL 74 / 344; browser matrix 132 combinations; mobile workflow, Vite build, platform/manifest validation and audits passed |
+| QA | Verified locally | SQLite 75 tests / 319 assertions; MySQL 77 / 352; browser matrix 132 combinations; mobile workflow, Vite build, platform/manifest validation and audits passed |
 | Independent review | Findings remediated | Critical/Important defects reproduced and fixed in one batch; full suites green; no second review claimed |
 | Deployment | Not performed | Target host/HTTPS/scheduler uptime/backup restoration/physical outdoor screen checks remain documented responsibilities |
 
@@ -21,6 +21,6 @@ Browser inspection used standalone Chrome/Playwright because the in-app JavaScri
 
 MySQL 8.4.13 was obtained from the official source and checksum/signature verified. Each MySQL test run provisions a new workspace-owned database without deleting old records. QA uses a separate ignored SQLite database; ordinary default seeding creates no fictional data or staff credentials. All test/QA migration entry points validate the effective connection before writes. No existing XAMPP/user database was accessed.
 
-Deferred minors: a rejected player-photo edit may leave a validated orphan file; the standalone Queue page needs reload after a session switch. See FINAL_REVIEW.md for details.
+No reported review finding remains deferred. Rejected photo saves clean up their files, and the standalone Queue polls/rebinds when sessions change. See FINAL_REVIEW.md for details.
 
 Start/setup/admin/deployment/backup: README.md. Full delivery report: FINAL_REPORT.md. Commands/evidence: TESTING.md and QA_REPORT.md. Decisions and test-first evidence: EXECUTION_LEDGER.md.

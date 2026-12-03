@@ -17,10 +17,12 @@ The fresh reviewer examined implementation commit `1371edb`, the PRD/design/plan
 
 An additional regression found while checking extensions now derives displayed total duration from actual start to the new operational end, including a closing interval. Its test failed at 195 versus expected 200 minutes, then passed after the fix.
 
-## Deferred minors
+## Minor findings resolved within the requested fix scope
 
-1. Player photo storage precedes final service authorization/validation. Rejected edits can leave an orphaned validated image on the public disk. This is a storage cleanup issue; uploaded files are still constrained to validated images and bounded dimensions/size.
-2. The standalone Waiting Queue binds its session when mounted. Reload that page when starting/switching sessions. Session-specific stale mutations are safely rejected; dashboard queue components are keyed to their displayed session.
+1. PlayerManager now authorizes before storing a photo and deletes a newly stored file if subsequent validation/save fails. Tests first reproduced both unauthorized and invalid saves leaving files, then passed with no public orphan files.
+2. The standalone Queue page now polls its current-session binding and keys the nested queue by that session. A test mounted the page before a session existed, started/check-in afterward, and verified refresh showed the new player without reloading the page.
+
+Ruling: the original user instruction explicitly requires fixing verified problems. That authorization takes precedence over the execution skill's default deferral of minor findings. Both fixes were bounded and regression-tested; the cost is additional verification time, not a new product feature. No reported review finding remains deferred.
 
 ## Review exclusions and rulings
 
