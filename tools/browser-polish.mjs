@@ -41,10 +41,10 @@ try {
                         brokenImages: [...document.images].filter(i => !i.complete || !i.naturalWidth).length,
                         minIconGap: Math.min(...buttons.map(b => parseFloat(getComputedStyle(b).columnGap))),
                         alignedPlayers: alignedRows('.player-card'), alignedCourts: alignedRows('.court-card'),
-                        avatarAboveNav: document.querySelector('.sidebar-account').getBoundingClientRect().top < document.querySelector('.sidebar nav').getBoundingClientRect().top,
+                        avatarAtTopRight: document.querySelector('.account-trigger').getBoundingClientRect().left > document.querySelector('.date').getBoundingClientRect().right,
                     };
                 });
-                if (response.status() !== 200 || metrics.overflow || metrics.brokenImages || metrics.minIconGap < 8 || !metrics.alignedPlayers || !metrics.alignedCourts || (width >= 1024 && !metrics.avatarAboveNav)) throw new Error(JSON.stringify({ route, width, theme, metrics }));
+                if (response.status() !== 200 || metrics.overflow || metrics.brokenImages || metrics.minIconGap < 8 || !metrics.alignedPlayers || !metrics.alignedCourts || !metrics.avatarAtTopRight) throw new Error(JSON.stringify({ route, width, theme, metrics }));
                 const slug = route === '/' ? 'dashboard' : route.slice(1).replaceAll('/', '-');
                 await page.screenshot({ path: `.runtime/polish-screenshots/${slug}-${width}-${theme}.png`, fullPage: true });
                 checks.push({ route, width, theme, ...metrics });
@@ -64,6 +64,44 @@ try {
             await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('canvas')].every(c => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v > 0)))).toBe(true);
         }
     }
+    await expect(page.locator('.visitor-city')).toHaveText('Davao');
+    for (const [city, timezone] of [['Davao', 'Asia/Manila'], ['Tokyo', 'Asia/Tokyo'], ['Los Angeles', 'America/Los_Angeles'], ['Kiritimati', 'Pacific/Kiritimati'], ['Pago Pago', 'Pacific/Pago_Pago']]) {
+        await page.setExtraHTTPHeaders({ 'x-vercel-ip-city': encodeURIComponent(city), 'x-vercel-ip-timezone': timezone });
+        await page.goto(`${base}/players`);
+        await expect(page.locator('.visitor-city')).toHaveText(city);
+        const date = new Intl.DateTimeFormat('en-US', { timeZone: timezone, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
+        await expect(page.locator('.date time')).toHaveText(date);
+    }
+    await page.setExtraHTTPHeaders({});
+    await page.goto(`${base}/statistics`);
+    await expect(page.locator('.visitor-city')).toHaveText('Davao');
+    for (const width of [375, 390, 768, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 1000 });
+        for (const theme of ['dark', 'light']) {
+            await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+            await expect(page.locator('.visitor-city')).toBeVisible();
+            const trigger = page.getByRole('button', { name: 'Open account menu', exact: true });
+            const logout = page.getByRole('button', { name: 'Log out', exact: true });
+            await expect(logout).toBeHidden();
+            await expect(page.locator('.sidebar-account, svg.lucide-log-out')).toHaveCount(0);
+            await trigger.click();
+            await expect(logout).toBeVisible();
+            await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+            const bounds = await page.locator('.account-dropdown').boundingBox();
+            if (bounds.x < 0 || bounds.x + bounds.width > width) throw new Error('Account dropdown exceeds viewport');
+            if ([375, 1440].includes(width)) await page.screenshot({ path: `.runtime/polish-screenshots/account-menu-${width}-${theme}.png` });
+            await page.keyboard.press('Escape');
+            await expect(logout).toBeHidden();
+            await expect(trigger).toBeFocused();
+            await trigger.click();
+            await page.locator('h1').click({ position: { x: 2, y: 2 } });
+            await expect(logout).toBeHidden();
+        }
+    }
+    await page.getByRole('button', { name: 'Open account menu', exact: true }).click();
+    await page.getByRole('button', { name: 'Log out', exact: true }).click();
+    await page.waitForURL(`${base}/login`);
+    await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
     if (errors.length) throw new Error(errors.join('; '));
     await fs.writeFile('.runtime/polish-browser-report.json', JSON.stringify({ passed: true, pages: checks.length, checks, navigation: true, errors }, null, 2));
     console.log(JSON.stringify({ passed: true, pages: checks.length, navigation: true, browserErrors: 0 }));

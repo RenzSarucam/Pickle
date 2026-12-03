@@ -38,4 +38,17 @@ class OperationalUiTest extends DomainTestCase
         $this->assertSame('cancelled', $games[1]->fresh()->status);
         $this->assertSame(1, GameMatch::where('status', 'assigned')->count());
     }
+
+    public function test_confirmed_end_notifies_dialog_and_preserves_ongoing_game(): void
+    {
+        $session = $this->sessionWithPlayers(8, 2);
+        app(CourtAssignmentService::class)->assign($session->id, $this->actor);
+        $games = GameMatch::orderBy('id')->get();
+        app(MatchService::class)->start($games[0]->id, $this->actor);
+        Livewire::test(Dashboard::class)->call('end', $session->id)
+            ->assertHasNoErrors()->assertDispatched('session-ended', sessionId: $session->id);
+        $this->assertSame('closing', $session->fresh()->status);
+        $this->assertSame('in_progress', $games[0]->fresh()->status);
+        $this->assertSame('cancelled', $games[1]->fresh()->status);
+    }
 }

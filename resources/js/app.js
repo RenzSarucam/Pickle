@@ -1,4 +1,5 @@
 import './bootstrap';
+import './staff-login';
 import Chart from 'chart.js/auto';
 import { createIcons, LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
 
@@ -19,6 +20,21 @@ document.addEventListener('DOMContentLoaded', drawIcons);
 document.addEventListener('livewire:navigated', drawIcons);
 document.addEventListener('livewire:init', () => window.Livewire.hook('morph.updated', drawIcons));
 const duration = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+window.visitorDate = (timezone, serverNow) => ({
+    display: '', instant: '', interval: null,
+    start() {
+        const offset = serverNow - Date.now();
+        const formatter = new Intl.DateTimeFormat('en-US', { timeZone: timezone, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        const tick = () => {
+            const now = new Date(Date.now() + offset);
+            this.display = formatter.format(now);
+            this.instant = now.toISOString();
+        };
+        tick();
+        this.interval = setInterval(tick, 60000);
+    },
+    destroy() { clearInterval(this.interval); },
+});
 window.sessionTimer = (startAt, endAt, serverNow) => ({
     display: duration(endAt - serverNow), elapsed: duration(serverNow - startAt), progress: 0, warning: '', interval: null,
     start() {

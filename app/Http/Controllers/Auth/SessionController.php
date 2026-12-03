@@ -21,7 +21,7 @@ class SessionController extends Controller
         $data = $request->validate(['email' => 'required|email', 'password' => 'required|string']);
         $key = Str::lower($data['email']).'|'.$request->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['email' => 'Too many attempts. Try again in a minute.']);
+            throw ValidationException::withMessages(['email' => 'Too many attempts. Try again in a minute.'])->status(429);
         }
         if (! Auth::attempt([...$data, 'is_active' => true], $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
@@ -30,7 +30,11 @@ class SessionController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        return redirect()->intended('/');
+        $redirect = redirect()->intended('/');
+
+        return $request->expectsJson()
+            ? response()->json(['redirect' => $redirect->getTargetUrl()])
+            : $redirect;
     }
 
     public function destroy(Request $request)

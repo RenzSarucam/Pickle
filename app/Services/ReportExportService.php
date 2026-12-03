@@ -70,13 +70,13 @@ class ReportExportService
 
     private function statRows($stats, bool $rank = false): array
     {
-        $head = ['Player', 'Stars', 'Games', 'Wins', 'Losses', 'Win %', 'Team points for', 'Team points against', 'Differential', 'Current streak', 'Longest streak', 'Sessions', 'Average team points', 'Average duration seconds'];
+        $head = ['Player', 'Stars', 'Games', 'Wins', 'Losses', 'Win %', 'Team points for', 'Win points', 'Loss points', 'Team points against', 'Differential', 'Current streak', 'Longest streak', 'Sessions', 'Average team points', 'Average duration seconds'];
         if ($rank) {
             array_unshift($head, 'Rank');
         }
         $rows = [$head];
         foreach ($stats as $r) {
-            $row = [$r['player']->full_name, $r['player']->skill_rating, $r['games'], $r['wins'], $r['losses'], $r['win_percentage'], $r['points_for'], $r['points_against'], $r['differential'], $r['current_streak'], $r['longest_streak'], $r['sessions_attended'], $r['average_points'], $r['average_duration']];
+            $row = [$r['player']->full_name, $r['player']->skill_rating, $r['games'], $r['wins'], $r['losses'], $r['win_percentage'], $r['points_for'], $r['win_points'], $r['loss_points'], $r['points_against'], $r['differential'], $r['current_streak'], $r['longest_streak'], $r['sessions_attended'], $r['average_points'], $r['average_duration']];
             if ($rank) {
                 array_unshift($row, $r['rank']);
             } $rows[] = $row;

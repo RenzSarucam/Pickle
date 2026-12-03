@@ -18,7 +18,7 @@ class StatisticsService
 
     public function players(StatisticsFilter $filter): Collection
     {
-        $stats = Player::withTrashed()->get()->mapWithKeys(fn ($p) => [$p->id => ['player_id' => $p->id, 'player' => $p, 'games' => 0, 'wins' => 0, 'losses' => 0, 'points_for' => 0, 'points_against' => 0, 'differential' => 0, 'win_percentage' => 0.0, 'current_streak' => 0, 'longest_streak' => 0, 'sessions_attended' => 0, 'average_points' => 0.0, 'average_duration' => 0.0, 'duration_total' => 0]]);
+        $stats = Player::withTrashed()->get()->mapWithKeys(fn ($p) => [$p->id => ['player_id' => $p->id, 'player' => $p, 'games' => 0, 'wins' => 0, 'losses' => 0, 'points_for' => 0, 'win_points' => 0, 'loss_points' => 0, 'points_against' => 0, 'differential' => 0, 'win_percentage' => 0.0, 'current_streak' => 0, 'longest_streak' => 0, 'sessions_attended' => 0, 'average_points' => 0.0, 'average_duration' => 0.0, 'duration_total' => 0]]);
         foreach ($this->games($filter)->get() as $game) {
             foreach ($game->participants as $part) {
                 $row = $stats[$part->player_id];
@@ -26,7 +26,9 @@ class StatisticsService
                 $a = $part->team === 'A';
                 $row['games']++;
                 $row[$win ? 'wins' : 'losses']++;
-                $row['points_for'] += $a ? $game->team_a_score : $game->team_b_score;
+                $scored = $a ? $game->team_a_score : $game->team_b_score;
+                $row['points_for'] += $scored;
+                $row[$win ? 'win_points' : 'loss_points'] += $scored;
                 $row['points_against'] += $a ? $game->team_b_score : $game->team_a_score;
                 $row['current_streak'] = $win ? $row['current_streak'] + 1 : 0;
                 $row['longest_streak'] = max($row['longest_streak'], $row['current_streak']);

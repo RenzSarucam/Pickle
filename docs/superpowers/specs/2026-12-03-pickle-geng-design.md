@@ -107,7 +107,7 @@ Allow 15/30/60/custom-minute extensions for active or closing sessions that stil
 
 Aggregate games, wins, losses, percentages, team points for/against, differential, current/longest win streak, distinct sessions attended, averages, match duration, and rank. Sessions attended derives from attendance events, including sessions without completed games; competitive metrics derive only from completed matches. Team points are credited to each teammate and labeled as team points. Streaks use completion timestamp and match ID for deterministic order. Zero-game values are safe.
 
-Filters: current session, Manila today, Monday-based week, month, all time, custom inclusive local dates. Apply shared filters to profiles, charts, ranking tables, and exports. Rank by wins, exact win ratio, then differential; shared competitive results receive competition ranks (1, 1, 3). Player ID stabilizes display ordering without breaking ties. Exclude zero-game players from ranks. Podium renders all players sharing ranks 1–3 in the corresponding place, with honest empty positions where competition ranking skips a place. Standard arrangement is second left, first center, third right.
+Filters: current session, Manila today, Monday-based week, month, all time, custom inclusive local dates. Apply shared filters to profiles, charts, ranking tables, and exports. Rank by wins, exact win ratio, differential, then total team points scored in completed games. Owner-approved update (December 3, 2026): names never affect rank. Exact scoring ties retain player-ID display order, carry an Equal scoring stats label, and receive unique sequential positions (1, 2, 3). This final display order does not claim superior performance. Exclude zero-game players from ranks. Podium renders exactly one player per available position and explains the scoring criteria and exact ties. Standard arrangement is second left, first center, third right. Profiles, standings, and exports use the same ranks.
 
 History includes drafts, assigned, cancelled, abandoned, and completed records with clear statuses. Provide search, pagination, date/session/status filters, detail pages, attendance logs, final podium, and player links.
 
@@ -159,7 +159,7 @@ The brainstorming skill requires design approval before product code, scaffoldin
 3. Open Play: lifecycle, courts, all shuffle modes, assignments, swaps. Verify 18/3, 20/3, 16/4, 3/1 cases, uniqueness and fairness.
 4. Results: score rules, completion/rotation, abandonment, audited corrections. Verify all required score cases and independent court rotation.
 5. Timer: countdown, extension, closing/reconciliation/finalization. Verify expiry at every mutation and persisted timer behavior.
-6. Statistics: shared aggregates/filters, profiles, charts, honest tied podium. Verify calculations, corrections, zero games, Manila boundaries.
+6. Statistics: shared aggregates/filters, profiles, charts, one player per podium position. Verify calculations, deterministic tie-breakers, corrections, zero games, Manila boundaries.
 7. Reports/settings: complete histories/details, XLSX reports, logos, facilitators/preferences. Verify authorization and workbook content/typing.
 8. QA: acceptance scenario, MySQL process-level concurrency tests, production build, security review, responsive/light/dark inspection, documentation and deployment guide.
 

@@ -50,6 +50,7 @@ class Dashboard extends Component
     public function end(int $sessionId): void
     {
         app(OpenPlaySessionService::class)->close($sessionId, auth()->user());
+        $this->dispatch('session-ended', sessionId: $sessionId);
         $this->dispatch('courts-updated');
         $this->dispatch('toast', message: 'Session closing. Ongoing games can finish.');
     }

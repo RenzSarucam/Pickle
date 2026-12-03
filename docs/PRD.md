@@ -919,6 +919,8 @@ Calculate from completed matches only:
 - Points for.
 - Points against.
 - Point differential.
+
+Show separate Win points and Loss points totals in standings, podiums, profiles, and spreadsheet exports. Win points sum the player's team's scores in completed wins; Loss points sum that team's scores in completed losses, not points conceded. Both respect the selected period/session. Their sum remains total team points scored for existing ranking criteria.
 - Current win streak.
 - Longest win streak.
 - Sessions attended.
@@ -1011,14 +1013,15 @@ Ranking priority:
 1. Highest wins.
 2. Highest win percentage.
 3. Highest point differential.
+4. Highest total team points scored across completed games.
 
-Identical competitive results receive shared ranks.
+Names do not affect ranking. Exact ties across all four scoring criteria keep stable player-ID display order and are labelled "Equal scoring stats"; this ordering does not claim better performance. Give every ranked player a unique sequential position (1, 2, 3…). Owner-approved change: December 3, 2026.
 
 Do not use skill stars as ranking points.
 
 Exclude zero-game players from ranked positions.
 
-Handle podium ties honestly.
+Show one player per podium position and disclose scoring criteria and exact ties. Use the same ordering for podiums, standings, player profiles, and exports. Points are the player's team's recorded scores, not individual rally points.
 
 Provide current session, daily, weekly, monthly, all-time, and custom date filters.
 
@@ -1375,7 +1378,7 @@ Statistics:
 Leaderboard:
 
 - Ranking priorities.
-- Shared ties.
+- Unique sequential positions and deterministic tie-breakers.
 - Podium behavior.
 - Date filters.
 - Zero-game players unranked.
