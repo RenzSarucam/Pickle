@@ -20,7 +20,7 @@ try {
     await dialog.locator('input[type=number]').nth(1).fill('10'); await dialog.getByRole('button',{name:'Save result & assign next players',exact:true}).click();
     await expect(dialog).not.toBeVisible(); await expect(court.getByRole('button',{name:'Start game',exact:true})).toBeVisible();
     await court.getByRole('button',{name:'Start game',exact:true}).click(); await expect(court.getByRole('button',{name:'Submit final score',exact:true})).toBeVisible();
-    await page.getByRole('button',{name:'Toggle light and dark theme',exact:true}).click();
+    await page.locator('.theme-button').click();
     const theme=await page.locator('html').getAttribute('data-theme'); await page.reload(); await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
     await page.goto('http://127.0.0.1:8765/players'); await page.getByRole('button',{name:'Register player',exact:true}).click();
     const register=page.getByRole('dialog',{name:'Register player',exact:true}); await expect(register).toBeVisible();

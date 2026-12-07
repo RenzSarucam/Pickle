@@ -1,9 +1,9 @@
 import './bootstrap';
 import './staff-login';
 import Chart from 'chart.js/auto';
-import { createIcons, LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
+import { createIcons, LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
 
-const icons = { LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
+const icons = { LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
 let iconFrame = null;
 const drawIcons = () => {
     if (iconFrame !== null) return;

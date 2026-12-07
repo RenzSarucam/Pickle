@@ -13,13 +13,17 @@ page.on('pageerror', error => errors.push(error.message));
 const assertTheme = async theme => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect.poll(() => page.evaluate(() => localStorage.getItem('pickle-theme'))).toBe(theme);
+    const button = page.locator('.theme-button');
+    await expect(button.locator(`svg.lucide-${theme === 'dark' ? 'moon' : 'sun'}`)).toBeVisible();
+    await expect(button.locator(`svg.lucide-${theme === 'dark' ? 'sun' : 'moon'}`)).not.toBeVisible();
+    await expect(button).toHaveAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
 };
 
 const selectTheme = async theme => {
     if (await page.locator('html').getAttribute('data-theme') !== theme) {
         const saved = page.waitForResponse(response => response.request().method() === 'POST'
             && response.request().postData()?.includes('saveTheme'));
-        await page.getByRole('button', { name: 'Toggle light and dark theme', exact: true }).click();
+        await page.locator('.theme-button').click();
         expect((await saved).ok()).toBe(true);
     }
     // Also covers an existing server preference with no local storage yet.
@@ -78,6 +82,7 @@ try {
             await page.reload();
             await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
             await page.evaluate(theme => localStorage.setItem('pickle-theme', theme), theme);
+            await assertTheme(theme);
             await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
             await page.screenshot({ path: `.runtime/theme-navigation/${width}-${theme}.png`, fullPage: true });
             checks.push({ width, theme, navigation: mobile ? 'bottom + More' : 'sidebar', passed: true });

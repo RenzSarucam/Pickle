@@ -47,6 +47,8 @@ Test-first evidence and decisions are summarized in EXECUTION_LEDGER. Browser ca
 Run `node tools/browser-theme-navigation.mjs` against a separate QA server at `http://127.0.0.1:8766`, configured with `APP_ENV=local`, `DB_CONNECTION=sqlite`, `DB_DATABASE` pointing explicitly to the existing `.runtime/qa.sqlite`, empty `DB_URL`, `SESSION_DRIVER=database`, `CACHE_STORE=array`, and `APP_CONFIG_CACHE=.runtime/qa-config-disabled.php` (nonexistent cache file). Apply the `tools/php` extension configuration to the server. This script reads the ignored QA browser credentials; it must never target the normal application database or production. It changes only the QA staff theme preference.
 
 The regression uses actual bottom navigation/More and desktop sidebar links, Back/Forward history, reloads, and saved server preferences without local storage, at all six PRD widths in both themes. It waits for `livewire:navigated` between navigation actions. Reports and screenshots are written to ignored `.runtime/theme-navigation`.
+
+It also verifies that the theme button displays moon in dark mode and sun in light mode, hides the alternate icon, and labels the action as switching to the opposite theme after toggles, navigation, and refresh.
 # PostgreSQL / Supabase compatibility
 
 The PostgreSQL suite uses a labelled Docker container bound only to `127.0.0.1:55432`. It creates a fresh random database ending in `_test` on every run. Never point it at Supabase. The database guard checks effective parsed URL, database name, exact localhost/port, and cached configuration before any test query.
