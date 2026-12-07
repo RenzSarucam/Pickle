@@ -5,7 +5,7 @@
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101722"><meta name="description" content="Pickle Geng — pickleball open play, fair court rotation, and community results.">
     <meta name="page-type" content="software"><meta name="site-kind" content="software">
-    <title>{{ $title ?? 'Session overview' }} · Pickle Geng</title>
+    <title>Pickle Geng</title>
     <script>
         (() => {
             const restoreTheme = () => {
