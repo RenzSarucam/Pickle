@@ -24,3 +24,5 @@ MySQL 8.4.13 was obtained from the official source and checksum/signature verifi
 No reported review finding remains deferred. Rejected photo saves clean up their files, and the standalone Queue polls/rebinds when sessions change. See FINAL_REVIEW.md for details.
 
 Start/setup/admin/deployment/backup: README.md. Full delivery report: FINAL_REPORT.md. Commands/evidence: TESTING.md and QA_REPORT.md. Decisions and test-first evidence: EXECUTION_LEDGER.md.
+
+December 7, 2026 follow-up: fixed light mode resetting during Livewire mobile navigation. Verified the failing browser regression before the fix and all 12 width/theme combinations afterward, including mobile tabs/More, desktop sidebar, Back/Forward, refresh, and saved server fallback. Targeted PHP checks passed (11 tests / 87 assertions), production build passed, and local port 8765 serves the updated initializer. Evidence and limits are in EXECUTION_LEDGER; no deployment performed for this fix.

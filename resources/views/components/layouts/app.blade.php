@@ -1,12 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-type="software">
+<html lang="en" data-theme="{{ auth()->check() ? (\App\Models\UserPreference::where('user_id', auth()->id())->value('theme') ?? 'dark') : 'dark' }}" data-type="software">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101722"><meta name="description" content="Pickle Geng — pickleball open play, fair court rotation, and community results.">
     <meta name="page-type" content="software"><meta name="site-kind" content="software">
     <title>{{ $title ?? 'Session overview' }} · Pickle Geng</title>
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem('pickle-theme')||@js(auth()->check() ? (\App\Models\UserPreference::where('user_id',auth()->id())->value('theme')??'dark') : 'dark')}catch(e){}</script>
+    <script>
+        (() => {
+            const restoreTheme = () => {
+                try {
+                    const theme = localStorage.getItem('pickle-theme');
+                    if (theme === 'dark' || theme === 'light') {
+                        document.documentElement.dataset.theme = theme;
+                    }
+                } catch (e) {}
+                document.dispatchEvent(new CustomEvent('pickle-theme-changed'));
+            };
+            restoreTheme();
+            document.addEventListener('livewire:navigated', restoreTheme);
+        })();
+    </script>
     @vite(['resources/css/app.css','resources/js/app.js'])
     @livewireStyles
 </head>
