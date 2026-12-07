@@ -39,3 +39,9 @@ Final: minor (resolved): standalone Queue polls/rebinds by current session. Deli
 Deployment/HTTPS/physical devices/backup restoration remain target-specific verification responsibilities. All review exclusions and decisions are collected in FINAL_REVIEW.md and FINAL_REPORT.md.
 
 Final visual refinement: 44px minimum widths for compact text/queue/pagination controls; chart datasets and labels now use the active theme tokens and update on theme change. Production asset build and the browser matrix were rerun for these changes.
+
+## December 7, 2026: Browser tab icon
+
+User requested and approved the navy/lime `pg` favicon. Added `public/favicon.svg`, linked it from the shared guest/staff layout, and added an exact Vercel static route before the PHP catch-all. The previous `public/favicon.ico` is empty. No database or staff account changes.
+
+Verification: with `PHP_INI_SCAN_DIR` set to `tools/php`, `php artisan test --filter=AuthenticationTest` passed (5 tests, 50 assertions). `npm.cmd run build` passed. PowerShell XML parsing accepted the SVG; JSON parsing accepted the Vercel routes; `git diff --check` passed. No new tests were added for this static asset/configuration change. Browser appearance, deployed asset delivery, and the six-width/two-theme matrix were not verified for this change. Changes remain local; no deployment or push performed.

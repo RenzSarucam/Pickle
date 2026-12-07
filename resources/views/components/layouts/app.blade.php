@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-type="software">
 <head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101722"><meta name="description" content="Pickle Geng — pickleball open play, fair court rotation, and community results.">
     <meta name="page-type" content="software"><meta name="site-kind" content="software">
