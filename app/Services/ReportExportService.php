@@ -58,6 +58,41 @@ class ReportExportService
         return $this->write($sheets);
     }
 
+    public function leaderboardImageData(StatisticsFilter $filter, User $actor): array
+    {
+        StaffAccess::authorize($actor, true);
+
+        return $this->snapshot(function () use ($filter) {
+            $period = match ($filter->period) {
+                'current_session' => 'Current session: '.(OpenPlaySession::find($filter->sessionId)?->name ?? 'No active session'),
+                'today' => 'Today',
+                'weekly' => 'This week',
+                'monthly' => 'This month',
+                'custom' => '',
+                default => 'All time',
+            };
+            if ($filter->from && $filter->until) {
+                $range = $filter->from->copy()->timezone('Asia/Manila')->format('M j, Y').' – '
+                    .$filter->until->copy()->subSecond()->timezone('Asia/Manila')->format('M j, Y');
+                $period = $period ? $period.' · '.$range : $range;
+            }
+
+            return [
+                'period' => $period,
+                'generated_at' => now('Asia/Manila')->format('M j, Y · g:i A').' PHT',
+                'players' => app(LeaderboardService::class)->rank($filter)->map(fn ($row) => [
+                    'rank' => $row['rank'],
+                    'name' => $row['player']->full_name,
+                    'games' => $row['games'],
+                    'wins' => $row['wins'],
+                    'losses' => $row['losses'],
+                    'win_percentage' => $row['win_percentage'],
+                    'scoring_tied' => $row['scoring_tied'],
+                ])->values()->all(),
+            ];
+        });
+    }
+
     private function snapshot(\Closure $capture): array
     {
         return DB::transaction(function () use ($capture) {

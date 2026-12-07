@@ -6,6 +6,7 @@ use App\Data\StatisticsFilter;
 use App\Models\OpenPlaySession;
 use App\Models\Player;
 use App\Services\ReportExportService;
+use App\Services\StaffAccess;
 use Illuminate\Http\Request;
 
 class ReportDownloadController extends Controller
@@ -29,5 +30,15 @@ class ReportDownloadController extends Controller
         $path = app(ReportExportService::class)->player($player->id, StatisticsFilter::fromInput($request->query()), $request->user());
 
         return response()->download($path, 'Pickle_Geng_Player_'.$player->id.'.xlsx')->deleteFileAfterSend();
+    }
+
+    public function leaderboardImage(Request $request)
+    {
+        StaffAccess::authorize($request->user(), true);
+        $data = app(ReportExportService::class)->leaderboardImageData(
+            StatisticsFilter::fromInput($request->query()), $request->user()
+        );
+
+        return response()->json($data)->header('Cache-Control', 'private, no-store');
     }
 }

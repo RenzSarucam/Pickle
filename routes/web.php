@@ -37,6 +37,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/settings', SettingsManager::class)->name('settings');
     Route::get('/reports/sessions/{session}', [ReportDownloadController::class, 'session'])->name('reports.session');
     Route::get('/reports/leaderboard', [ReportDownloadController::class, 'leaderboard'])->name('reports.leaderboard');
+    Route::get('/reports/leaderboard/image', [ReportDownloadController::class, 'leaderboardImage'])->name('reports.leaderboard-image');
     Route::get('/reports/players/{player}', [ReportDownloadController::class, 'player'])->name('reports.player');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 });

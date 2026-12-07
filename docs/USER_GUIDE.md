@@ -31,9 +31,11 @@ Use Extend minutes for 15, 30, 60, or any valid custom minute count. An active o
 
 Game History preserves every state. Administrators select Correct result for a completed match, enter legal scores and a reason, and save an audit. Rankings/profile/report metrics update; rotation never repeats.
 
-Rankings sort by wins, exact win percentage, and point differential. Equal competitive results share ranks (1, 1, 3). The podium shows all players tied at ranks 1–3 and honest gaps. Zero-game players are unranked; stars are ability assessments, not points. Team scores are credited to each teammate and are not individual rally counts.
+Rankings sort by wins, exact win percentage, point differential, then total team points scored. Each player has a unique position. Exact scoring ties are labelled and keep player record order. Zero-game players are unranked; stars are ability assessments, not points. Team scores are credited to each teammate and are not individual rally counts.
 
 Filter current session, Manila today/week/month, all time, or custom dates. Session History opens attendance events, assignments, scores, statistics, and standings. Export session XLSX produces five formatted worksheets. Administrators can additionally export filtered rankings and individual-player statistics.
+
+For a shareable rankings picture, select the period on Leaderboard, choose **Export PNG**, then **Download PNG** in the preview. The navy/lime image places Top 3 on a podium and all remaining players below in rank order. Games, wins, losses, and win percentage reflect each player's actual completed matches in that period. Long standings are split into numbered images; download each to include everyone. Only administrators can prepare/download these exports. **Export Excel** retains the spreadsheet format. Close the preview with the close button or Escape.
 
 ## Display and settings
 

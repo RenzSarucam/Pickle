@@ -29,6 +29,12 @@ The installed in-app browser skill was inspected, but its required JavaScript ex
 
 ## Limits
 
+### December 7, 2026: Rankings PNG export
+
+Verified locally against the approved Top 3 podium/remaining-player list design. Full isolated Artisan suite: 98 passed, 1 PostgreSQL-only skip, 602 assertions. Targeted image/XLSX checks: 6 passed, 185 assertions. Production build and changed-PHP Pint checks passed. Chrome verified real PNG download with all 24 existing QA ranked players, selected-date filtering, both themes at all six PRD widths, dialog Escape/focus, 1/2/3/20/150-player layouts, long Unicode names, pagination, denied downloads, and network recovery. The downloaded PNG and controls/preview contact sheet were visually inspected. Independent review: no actionable findings.
+
+Artifacts: ignored `.runtime/rankings-export`; details and test-first history: EXECUTION_LEDGER. No production mutations or deployment. MySQL suite unavailable because the configured local server on port 33076 is not listening. No physical-phone or live Vercel verification is claimed for this feature.
+
 The original limits below describe the initial V1 QA. Subsequent Supabase/Vercel deployment evidence and December 3 operational-polish checks are recorded in `docs/superpowers/plans/2026-12-03-operational-polish.md` and `docs/SUPABASE_VERCEL_REVIEW.md`.
 
 No production host, HTTPS environment, public deployment, physical phone, or real outdoor screen was available. Automated viewport emulation and human screenshot review do not establish physical outdoor visibility. Production PHP patching, target-host permissions/optimized builds, HTTPS/cookie behavior, backups/restore, and scheduler operation remain deployment responsibilities documented in README.

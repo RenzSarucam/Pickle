@@ -49,6 +49,12 @@ Run `node tools/browser-theme-navigation.mjs` against a separate QA server at `h
 The regression uses actual bottom navigation/More and desktop sidebar links, Back/Forward history, reloads, and saved server preferences without local storage, at all six PRD widths in both themes. It waits for `livewire:navigated` between navigation actions. Reports and screenshots are written to ignored `.runtime/theme-navigation`.
 
 It also verifies that the theme button displays moon in dark mode and sun in light mode, hides the alternate icon, and labels the action as switching to the opposite theme after toggles, navigation, and refresh.
+
+### Rankings PNG export
+
+Use the same separate QA server/database configuration as the theme regression above. Run `node tools/browser-rankings-export.mjs`; it reads only ignored QA credentials and writes images/screenshots to ignored `.runtime/rankings-export`. The existing QA standings need at least 20 ranked players. No new database fixtures are inserted: layout cases use intercepted, labelled test responses. `--skip-matrix` runs the fast filter/download/edge cases without repeating viewport screenshots.
+
+The browser test checks an actual PNG download, every ranked player's rendered name, all six widths in both themes, date-filter updates, native dialog Escape/focus, small leaderboards, 150-player pagination, long Unicode names, empty results, fresh HEAD authorization denial, and recoverable network failure. PHP coverage is in `LeaderboardImageExportTest` and `ReportExportTest`; run through Artisan with `tools/php` applied. The PNG export uses the same consistent snapshot lock and administrator authorization as XLSX. MySQL locking still requires the separate database suite; browser/SQLite success does not establish MySQL race safety.
 # PostgreSQL / Supabase compatibility
 
 The PostgreSQL suite uses a labelled Docker container bound only to `127.0.0.1:55432`. It creates a fresh random database ending in `_test` on every run. Never point it at Supabase. The database guard checks effective parsed URL, database name, exact localhost/port, and cached configuration before any test query.

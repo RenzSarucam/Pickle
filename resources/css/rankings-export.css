@@ -1,0 +1,21 @@
+.rankings-heading { flex-wrap: wrap; gap: 20px; }
+.rankings-export { min-width: 0; }
+.rankings-export-actions,
+.rankings-export-image-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.rankings-export-actions .button { min-height: 44px; }
+.rankings-export .error { margin-top: 12px; max-width: 440px; }
+.rankings-export-dialog { width: calc(100vw - 32px); max-width: 900px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+.rankings-export-dialog .modal-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.rankings-export-dialog .modal-heading .icon-button { flex-shrink: 0; }
+.rankings-export-dialog > .muted { margin-top: 12px; }
+.rankings-export-images { display: grid; gap: 28px; margin-top: 24px; }
+.rankings-export-image { min-width: 0; }
+.rankings-export-image-actions { justify-content: space-between; margin-bottom: 12px; }
+.rankings-export-image img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+@media (max-width: 539px) {
+    .rankings-export { width: 100%; }
+    .rankings-export-actions .button { flex: 1; padding-inline: 12px; font-size: 13px; }
+    .rankings-export-dialog { padding: 18px; }
+    .rankings-export-dialog .modal-heading h2 { font-size: 20px; }
+    .rankings-export-image-actions { align-items: stretch; flex-direction: column; }
+}
