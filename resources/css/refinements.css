@@ -1,4 +1,68 @@
 /* Operational text remains legible on courts and in outdoor light. */
+/* Keep single-select chevrons comfortably inside the control. */
+:root {
+    --dropdown-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23a4b1c3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme=light] {
+    --dropdown-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%2353647a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+select:not([multiple]):not([size]) {
+    appearance: none;
+    padding-right: 44px;
+    background-image: var(--dropdown-chevron);
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px 18px;
+}
+.advanced > summary, .add-court > summary, .attendance-log > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 14px;
+    list-style: none;
+    border-radius: 6px;
+}
+.advanced > summary::-webkit-details-marker, .add-court > summary::-webkit-details-marker,
+.attendance-log > summary::-webkit-details-marker, .queue-menu > summary::-webkit-details-marker { display: none; }
+.advanced > summary::after, .add-court > summary::after, .attendance-log > summary::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin-left: auto;
+    background: var(--dropdown-chevron) center / 18px 18px no-repeat;
+}
+.advanced[open] > summary::after, .add-court[open] > summary::after,
+.attendance-log[open] > summary::after { transform: rotate(180deg); }
+.advanced > summary:hover, .add-court > summary:hover, .attendance-log > summary:hover { background-color: var(--quiet); }
+.attendance-log > summary strong { min-width: 0; overflow-wrap: anywhere; }
+.attendance-log > summary .badge { flex-shrink: 0; }
+.queue-menu { flex-shrink: 0; }
+.queue-menu > summary { width: 44px; padding: 8px; border-radius: 6px; }
+.queue-menu > div { padding: 6px; }
+.queue-menu > div > button { border-radius: 4px; }
+.game-outcome details > summary { min-height: 44px; padding: 10px 8px; }
+@media (forced-colors: active) {
+    .advanced > summary, .add-court > summary, .attendance-log > summary {
+        display: list-item;
+        list-style: disclosure-closed inside;
+    }
+    .advanced[open] > summary, .add-court[open] > summary, .attendance-log[open] > summary { list-style-type: disclosure-open; }
+    .advanced > summary::after, .add-court > summary::after, .attendance-log > summary::after { display: none; }
+    .advanced > summary::-webkit-details-marker, .add-court > summary::-webkit-details-marker,
+    .attendance-log > summary::-webkit-details-marker { display: inline; }
+}
+@media (forced-colors: active) {
+    select:not([multiple]):not([size]),
+    :root[data-theme=light] select:not([multiple]):not([size]) {
+        appearance: auto;
+        background-image: none;
+    }
+}
+@media (max-width: 539px) {
+    .filters .filter-note { flex-basis: 100%; margin: 0; }
+}
 .text-button,.queue-menu summary,.sidebar-foot .icon-button{min-width:44px}.player-card>a{display:flex;align-items:center;min-height:44px}.pagination a,.pagination button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 body{font-size:16px}.nav-item{font-size:14px}.court-player a{font-size:14px}.court-player .stars{font-size:11px}.court-player .avatar{width:32px;height:32px;font-size:10px}.team-heading,.team-heading>span{font-size:10px}.court-game-meta{font-size:10px;letter-spacing:.025em}.court-footer>.button{font-size:12px}.court-footer>.text-button{font-size:12px}.queue-person strong{font-size:14px}.queue-person small{font-size:11px}.queue-number{font-size:12px}.next-group-label{font-size:10px;letter-spacing:.015em}.queue-footnote{font-size:12px}.checkin-option{font-size:14px}.metrics-strip>div>span{font-size:12px}.metrics-strip strong small{font-size:11px}.timer-block>small{font-size:12px}.session-times{font-size:14px}.session-info>p{font-size:13px}.game-teams>div{font-size:14px}.game-meta small{font-size:12px}.podium-person strong{font-size:13px}.podium-person small{font-size:11px}.session-tools>.muted{font-size:12px}.queue-person small{line-height:1.7}.count-pill{font-size:12px}.panel .game-outcome>small{font-size:11px}
 :root[data-theme=light] .place-2 .podium-block{color:#53647a}:root[data-theme=light] .place-1 .podium-block{color:#876300}:root[data-theme=light] .place-3 .podium-block{color:#8b4c1a}

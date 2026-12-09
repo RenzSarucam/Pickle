@@ -1,5 +1,6 @@
 import './bootstrap';
 import './staff-login';
+import './player-photo';
 import './rankings-image-export';
 import Chart from 'chart.js/auto';
 import { createIcons, LayoutDashboard, Users, Timer, Trophy, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';

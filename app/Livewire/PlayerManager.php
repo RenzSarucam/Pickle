@@ -122,7 +122,9 @@ class PlayerManager extends Component
     {
         $players = Player::query()->when($this->search, fn ($q) => $q->where(fn ($q) => $q->where('full_name', 'like', '%'.$this->search.'%')->orWhere('nickname', 'like', '%'.$this->search.'%')))->when($this->skill, fn ($q) => $q->where('skill_rating', $this->skill))->when($this->status !== 'all', fn ($q) => $q->where('is_active', $this->status === 'active'))->orderBy('full_name')->paginate(16);
         $session = OpenPlaySession::whereIn('status', ['active', 'closing'])->first();
+        $photoPath = $this->editingId ? Player::find($this->editingId)?->profile_photo : null;
+        $currentPhoto = $photoPath ? Media::url($photoPath) : '';
 
-        return view('livewire.player-manager', ['players' => $players, 'session' => $session, 'members' => $session ? $session->memberships->keyBy('player_id') : collect(), 'duplicate' => $this->fullName !== '' && Player::where('full_name', trim($this->fullName))->when($this->editingId, fn ($q) => $q->where('id', '!=', $this->editingId))->exists()])->layout('components.layouts.app', ['title' => 'Players']);
+        return view('livewire.player-manager', ['players' => $players, 'currentPhoto' => $currentPhoto, 'session' => $session, 'members' => $session ? $session->memberships->keyBy('player_id') : collect(), 'duplicate' => $this->fullName !== '' && Player::where('full_name', trim($this->fullName))->when($this->editingId, fn ($q) => $q->where('id', '!=', $this->editingId))->exists()])->layout('components.layouts.app', ['title' => 'Players']);
     }
 }

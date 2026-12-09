@@ -55,6 +55,12 @@ It also verifies that the theme button displays moon in dark mode and sun in lig
 Use the same separate QA server/database configuration as the theme regression above. Run `node tools/browser-rankings-export.mjs`; it reads only ignored QA credentials and writes images/screenshots to ignored `.runtime/rankings-export`. The existing QA standings need at least 20 ranked players. No new database fixtures are inserted: layout cases use intercepted, labelled test responses. `--skip-matrix` runs the fast filter/download/edge cases without repeating viewport screenshots.
 
 The browser test checks an actual PNG download, every ranked player's rendered name, all six widths in both themes, date-filter updates, native dialog Escape/focus, small leaderboards, 150-player pagination, long Unicode names, empty results, fresh HEAD authorization denial, and recoverable network failure. PHP coverage is in `LeaderboardImageExportTest` and `ReportExportTest`; run through Artisan with `tools/php` applied. The PNG export uses the same consistent snapshot lock and administrator authorization as XLSX. MySQL locking still requires the separate database suite; browser/SQLite success does not establish MySQL race safety.
+## Player photo crop browser regression
+
+Run `node tools/browser-player-photo.mjs` against the dedicated QA server at `http://127.0.0.1:8766` with the isolated `.runtime/qa.sqlite` database and the QA environment described above. Set `APP_URL=http://127.0.0.1:8766` on that server so persisted public photo URLs resolve to the QA server. Keep `tools/php` applied. The script reads ignored QA credentials and explicitly creates labelled QA player records with cropped photos only in this isolated QA database. Never run it against the normal application database.
+
+Checks include invalid/corrupt images, all six widths/both themes, keyboard/pointer positioning, zoom, cancel/Escape, close/reopen state, failed upload/retry, undo, a real 512px JPEG upload, save, and persisted edit preview. Screenshots/report remain ignored under `.runtime/player-photo`. Run crop geometry tests with `node --test tests/js/photo-crop.test.mjs`.
+
 # PostgreSQL / Supabase compatibility
 
 The PostgreSQL suite uses a labelled Docker container bound only to `127.0.0.1:55432`. It creates a fresh random database ending in `_test` on every run. Never point it at Supabase. The database guard checks effective parsed URL, database name, exact localhost/port, and cached configuration before any test query.
