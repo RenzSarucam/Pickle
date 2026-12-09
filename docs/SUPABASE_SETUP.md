@@ -11,6 +11,8 @@ The user explicitly chose **Vercel hosting and no Docker locally or in the appli
 
 ## Runtime and build
 
+December 9 runtime decision: the live site's health response reports PHP 8.4.27, and the user chose to retain it for now. Composer explicitly allows that exact patch alongside patched PHP branches; the real platform check remains enabled. Local PHP/XAMPP/Composer/Reverb remain on 8.3.37. The deferred hosted security update still needs a patched runtime artifact. See [PHP_UPGRADE.md](PHP_UPGRADE.md) for evidence and the temporary exception.
+
 `vercel.json` uses **vercel-php@0.8.0 (PHP 8.4)**, a community-maintained runtime, not official Vercel PHP support. The maintainer's PHP 8.4 demo currently reports GD enabled and PDO PostgreSQL available. The README extension list is incomplete; actual cloud deployment remains the final compatibility check.
 
 All requests go to `api/index.php`. Laravel handles application routes; only allowlisted canonical files beneath `public/build` are served directly with correct content types and immutable cache headers. This avoids a race between separate static builders and the PHP build hook. Framework caches, compiled views, and report files use writable temporary storage. Sessions/cache use PostgreSQL; permanent and temporary uploads use shared private S3 storage.

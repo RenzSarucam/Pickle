@@ -4,11 +4,11 @@
 
 ## Requirements
 
-PHP 8.2+ with the matching PDO MySQL/PostgreSQL driver, mbstring, DOM/XML, fileinfo, curl, ZIP, and GD; Composer; Node 22+; MySQL 8 with InnoDB or PostgreSQL 17. This project currently uses Laravel 12, Livewire 4, Tailwind 4, Alpine (bundled by Livewire), Chart.js, Lucide, Inter, PhpSpreadsheet, and PHPUnit. Commit and deploy the lockfiles.
+PHP 8.3.37+, 8.4.28+, or 8.5.13+ with the matching PDO MySQL/PostgreSQL driver, mbstring, DOM/XML, fileinfo, curl, ZIP, and GD; Composer; Node 22+; MySQL 8 with InnoDB or PostgreSQL 17. PHP 8.4.27 is temporarily allowed for the existing Vercel runtime at the user's request. This project currently uses Laravel 12, Livewire 4, Tailwind 4, Alpine (bundled by Livewire), Chart.js, Lucide, Inter, PhpSpreadsheet, and PHPUnit. Commit and deploy the lockfiles.
 
 For the selected Supabase PostgreSQL + Vercel deployment, follow [the deployment guide](docs/SUPABASE_SETUP.md). Vercel uses a community PHP 8.4 runtime without Docker, private shared object storage, and an external every-minute scheduler. Database migrations and cloud storage are verified; the actual Vercel deployment must still be checked.
 
-Use a currently supported PHP patch release in production. The workstation's PHP 8.2.12 is suitable only for this development verification. Laravel 12 security support ends February 24, 2027; plan a supported PHP/Laravel upgrade before then. See the [official support policy](https://laravel.com/php/docs/13.x/releases).
+The workstation now uses PHP 8.3.37 for CLI, XAMPP Apache, Composer, and Reverb. Vercel stays on PHP 8.4.27 for now, as requested; Composer allows that exact patch without faking the platform version. See [the upgrade evidence and rollback notes](docs/PHP_UPGRADE.md). Laravel remains 12.75.0. Use a currently supported patch release in production; see the [official support policy](https://laravel.com/php/docs/13.x/releases).
 
 ## Installation
 
@@ -23,7 +23,7 @@ npm.cmd ci
 php artisan key:generate
 ```
 
-Do not overwrite an existing `.env` or regenerate an established application's key. On this Windows XAMPP host, `tools/php/extensions.ini` enables the existing GD extension without editing XAMPP. Use the same `PHP_INI_SCAN_DIR` in every PHP/Composer/server terminal. On a host with all extensions already enabled, use ordinary Composer/PHP commands without that override. `tools/php.ps1` and `tools/composer.ps1` provide optional wrappers; respect your machine's script execution policy.
+Do not overwrite an existing `.env` or regenerate an established application's key. On this Windows host, the PHP 8.3.37 base php.ini enables GD and the database drivers; `tools/php` holds project overrides without loading those extensions twice. Use the same `PHP_INI_SCAN_DIR` in every PHP/Composer/server terminal. `tools/php.ps1` and `tools/composer.ps1` share runtime selection through `tools/php-runtime.ps1`; the ignored `.runtime/php-runtime.json` selects this workstation's PHP executable, falling back to PATH on other machines. Respect your machine's script execution policy.
 
 Create a new MySQL database and a dedicated application user with privileges on that database only. Set the following in `.env`, using your own credentials:
 

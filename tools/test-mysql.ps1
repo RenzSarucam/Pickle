@@ -1,5 +1,5 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments)
-$projectRoot=Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'php-runtime.ps1')
 $credentials=Get-Content -Raw -LiteralPath (Join-Path $projectRoot '.runtime/mysql-credentials.json') | ConvertFrom-Json
 if ($credentials.database -notlike '*_test') { throw 'Refusing non-test database' }
 $env:PHP_INI_SCAN_DIR=Join-Path $PSScriptRoot 'php'

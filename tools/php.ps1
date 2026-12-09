@@ -1,4 +1,4 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments)
-$env:PHP_INI_SCAN_DIR = Join-Path $PSScriptRoot 'php'
-& php @Arguments
+. (Join-Path $PSScriptRoot 'php-runtime.ps1')
+& $phpBinary @Arguments
 exit $LASTEXITCODE

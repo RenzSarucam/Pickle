@@ -1,5 +1,7 @@
 # Testing
 
+Current workstation runtime: PHP 8.3.37. `tools/php.ps1` and `tools/composer.ps1` share `tools/php-runtime.ps1`, which selects the ignored local runtime configuration (or PATH elsewhere) and applies `tools/php`. The base PHP ini now enables GD/PDO PostgreSQL; do not add duplicate extension directives. See PHP_UPGRADE.md for actual upgrade evidence and the pending hosted runtime patch.
+
 Use the same PHP extensions as Composer. On this XAMPP host:
 
 ```powershell

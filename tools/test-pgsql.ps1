@@ -1,5 +1,5 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments)
-$projectRoot = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'php-runtime.ps1')
 $credentials = Get-Content -Raw -LiteralPath (Join-Path $projectRoot '.runtime/pgsql-credentials.json') | ConvertFrom-Json
 $env:PHP_INI_SCAN_DIR = Join-Path $PSScriptRoot 'php'
 $env:APP_ENV = 'testing'

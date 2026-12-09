@@ -1,6 +1,5 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments)
-$projectRoot = Split-Path $PSScriptRoot -Parent
-$env:PHP_INI_SCAN_DIR = Join-Path $PSScriptRoot 'php'
+. (Join-Path $PSScriptRoot 'php-runtime.ps1')
 $env:COMPOSER_CACHE_DIR = Join-Path $projectRoot '.cache/composer'
 & composer @Arguments
 exit $LASTEXITCODE
