@@ -38,7 +38,7 @@
 <div class="app-shell">
     <header class="topbar"><span class="topbar-label">THE OPEN PLAY DESK</span><div class="topbar-actions"><x-visitor-date/><livewire:theme-toggle/><x-account-menu/></div></header>
     <main id="main" class="main-content">{{ $slot }}</main>
-    <footer class="app-footer"><span>Pickle Geng</span><span>Good games. Better company.</span></footer>
+    <footer class="app-footer"><span>Copyright © 2026 Renz Carljansen Sarucam.</span></footer>
 </div>
 <nav class="bottom-nav" aria-label="Mobile navigation"><a wire:navigate href="/"><x-icon name="layout-dashboard"/><span>Home</span></a><a wire:navigate href="/open-play"><x-icon name="shuffle"/><span>Open Play</span></a><a wire:navigate href="/players"><x-icon name="users"/><span>Players</span></a><a wire:navigate href="/leaderboard"><x-icon name="trophy"/><span>Rankings</span></a><button type="button" onclick="document.getElementById('more-menu').showModal()"><x-icon name="more-horizontal"/><span>More</span></button></nav>
 <dialog id="more-menu" class="modal more-menu" aria-label="More navigation"><div class="modal-heading"><h2>The clubhouse</h2><button class="icon-button" type="button" onclick="this.closest('dialog').close()" aria-label="Close navigation">×</button></div>@foreach($nav as [$route,$url,$icon,$label])<a wire:navigate class="nav-item" href="{{ $url }}"><x-icon :name="$icon"/>{{ $label }}</a>@endforeach</dialog>

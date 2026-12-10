@@ -30,5 +30,6 @@
         <p class="signin-status" role="status" aria-live="polite" x-show="busy" x-cloak x-text="status === 'success' ? 'You’re signed in. Opening your dashboard…' : 'Checking your account…'"></p>
     </form>
     <p class="login-note">Staff access only. Ask your administrator for an account.</p>
+    <p class="login-note">Copyright © 2026 Renz Carljansen Sarucam.</p>
 </section></div>
 </x-layouts.app>
