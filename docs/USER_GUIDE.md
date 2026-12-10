@@ -29,6 +29,8 @@ Use Extend minutes for 15, 30, 60, or any valid custom minute count. An active o
 
 ## Results, rankings, and reports
 
+Each PNG repeats the Top 3 podium and includes up to **23 remaining-player rows**: normally ranks **4–26**, then **27–49**, and so on. Very long wrapped names may cause an earlier split to keep the image readable. Download every numbered image to include all ranked players.
+
 In Session History, open a session and choose **Export PNG** beside **Export session XLSX**, then **Download PNG** in the preview. The image includes that session's name/date/venue, gold/silver/bronze crowns, ranked players, games/wins/losses/win percentage, and win/loss points from completed games only. Long standings split into numbered images. Administrators and facilitators can export session standings; broad Leaderboard PNG export remains administrator-only. Access is checked again before download.
 
 Game History preserves every state. Administrators select Correct result for a completed match, enter legal scores and a reason, and save an audit. Rankings/profile/report metrics update; rotation never repeats.

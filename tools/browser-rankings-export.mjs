@@ -11,16 +11,26 @@ const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 await page.addInitScript(() => {
     window.rankingDrawnText = [];
+    window.rankingDrawnRows = [];
+    const rowCanvases = new WeakMap();
     const fill = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
         window.rankingDrawnText.push(String(text));
+        if (args[0] === 98 && /^\d+$/.test(String(text))) {
+            if (!rowCanvases.has(this.canvas)) {
+                const rows = [];
+                rowCanvases.set(this.canvas, rows);
+                window.rankingDrawnRows.push(rows);
+            }
+            rowCanvases.get(this.canvas).push(Number(text));
+        }
         return fill.call(this, text, ...args);
     };
 });
 const dialog = page.getByRole('dialog', { name: 'Rankings image preview', exact: true });
 const openPreview = async () => {
     await page.getByRole('button', { name: 'Export PNG', exact: true }).click();
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeVisible({ timeout: 15000 });
     await expect(dialog.locator('img').first()).toHaveJSProperty('naturalWidth', 1200);
 };
 
@@ -102,16 +112,22 @@ try {
     await page.keyboard.press('Escape');
     denyDownload = false;
 
-    for (const count of [1, 2, 3, 150]) {
+    for (const count of [1, 2, 3, 26, 27, 40, 150]) {
         fixture = { ...snapshot, period: 'QA layout fixture', players: Array.from({ length: count }, (_, i) => ({
             ...snapshot.players[i % snapshot.players.length], rank: i + 1,
             name: `QA player ${i + 1}`, scoring_tied: false,
         })) };
         if (count === 150) fixture.players[0].name = 'María 🏓 ' + 'Long surname '.repeat(10);
-        await page.evaluate(() => { window.rankingDrawnText = []; });
+        await page.evaluate(() => { window.rankingDrawnText = []; window.rankingDrawnRows = []; });
         await openPreview();
         const text = await page.evaluate(() => window.rankingDrawnText);
         for (const player of fixture.players.slice(count === 150 ? 1 : 0)) expect(text).toContain(player.name);
+        const drawnRows = await page.evaluate(() => window.rankingDrawnRows);
+        expect(drawnRows.flat()).toEqual(Array.from({ length: Math.max(0, count - 3) }, (_, i) => i + 4));
+        for (const rows of drawnRows) expect(rows.length).toBeLessThanOrEqual(23);
+        if (count === 26) expect(drawnRows.map(rows => rows.length)).toEqual([23]);
+        if (count === 27) expect(drawnRows.map(rows => rows.length)).toEqual([23, 1]);
+        if (count === 40) expect(drawnRows.map(rows => [rows[0], rows.at(-1)])).toEqual([[4, 26], [27, 40]]);
         for (const image of await dialog.locator('img').all()) {
             await expect(image).toHaveJSProperty('naturalWidth', 1200);
             expect(await image.evaluate(el => el.naturalHeight)).toBeLessThanOrEqual(3600);

@@ -1,5 +1,6 @@
 const WIDTH = 1200;
 const MAX_HEIGHT = 3600;
+const MAX_ROWS_PER_IMAGE = 23;
 const MARGIN = 48;
 const COLORS = { background: '#101722', surface: '#202b3a', line: '#3f556e', text: '#f8fafc', muted: '#b3c3d7', lime: '#b9ef48' };
 
@@ -131,7 +132,7 @@ export async function renderRankingsImages(snapshot) {
     const pages = [[]];
     let used = rowsTop;
     for (const row of remaining) {
-        if (used + row.height + 130 > MAX_HEIGHT && pages.at(-1).length) {
+        if (pages.at(-1).length && (pages.at(-1).length >= MAX_ROWS_PER_IMAGE || used + row.height + 130 > MAX_HEIGHT)) {
             pages.push([]);
             used = rowsTop;
         }
