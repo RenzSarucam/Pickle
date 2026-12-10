@@ -1,0 +1,52 @@
+.login-panel .login-submit {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    justify-content: center;
+    min-height: 54px;
+    transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+.login-submit[disabled] { opacity: 1; }
+.signin-button-content { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 24px; z-index: 1; }
+.signin-button-icon { position: relative; display: inline-block; width: 24px; height: 24px; flex: 0 0 24px; }
+.signin-button-icon > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.signin-button-icon .icon { width: 21px; height: 21px; }
+.login-submit .signin-spinner { width: 24px; height: 24px; border: 0; animation: none; }
+.login-submit .signin-spinner::before {
+    content: ''; position: absolute; inset: 0; border: 1.5px solid currentColor;
+    border-right-color: transparent; border-bottom-color: transparent; border-radius: 50%;
+    animation: signin-spin 900ms linear infinite;
+}
+.signin-ball {
+    width: 12px; height: 12px; border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 32%, var(--accent) 1px, transparent 1.4px),
+        radial-gradient(circle at 70% 42%, var(--accent) 1px, transparent 1.4px),
+        radial-gradient(circle at 43% 72%, var(--accent) 1px, transparent 1.4px),
+        currentColor;
+    animation: signin-ball-turn 1800ms ease-in-out infinite;
+}
+.signin-button-sheen {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #fff3 50%, transparent 75%);
+    transform: translateX(-120%);
+    animation: signin-sheen 2200ms ease-in-out infinite;
+}
+.is-loading .signin-label { animation: signin-label-enter 160ms ease-out; }
+.is-success .signin-success-icon { animation: signin-confirm 180ms ease-out; }
+.is-success .signin-success-icon path { stroke-dasharray: 32; stroke-dashoffset: 0; animation: signin-check-draw 220ms ease-out; }
+.signin-status {
+    min-height: 1.6em; margin: 0; line-height: 1.6; opacity: 0;
+    transform: translateY(-3px); transition: opacity 180ms ease, transform 180ms ease;
+}
+.signin-status.is-active { opacity: 1; transform: translateY(0); }
+@keyframes signin-ball-turn { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes signin-sheen { 0%, 15% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@keyframes signin-label-enter { from { opacity: .6; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes signin-check-draw { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .login-submit, .signin-status { transition: none; }
+    .login-submit .signin-spinner::before, .signin-ball, .signin-button-sheen,
+    .is-loading .signin-label, .is-success .signin-success-icon, .is-success .signin-success-icon path { animation: none; }
+    .signin-button-sheen { display: none !important; }
+}

@@ -4,9 +4,9 @@
     <span class="eyebrow">WELCOME TO THE CLUBHOUSE</span>
     <h2>Ready for a good game?</h2>
     <p class="muted">Sign in to manage your community’s open play.</p>
-    <form method="post" action="/login" class="form-stack" x-data="staffLogin()" @submit.prevent="submit($el)" :aria-busy="busy" @pageshow.window="if ($event.persisted) { busy = false; status = 'idle'; }">
+    <form method="post" action="/login" class="form-stack" x-data="staffLogin()" @submit.prevent="submit($el)" @pageshow.window="if ($event.persisted) { busy = false; status = 'idle'; }">
         @csrf
-        <div x-show="!attempted"><x-errors/></div>
+        @if($errors->any())<div x-show="!attempted"><x-errors/></div>@endif
         <div class="alert danger signin-error" role="alert" tabindex="-1" x-ref="error" x-show="error" x-cloak x-transition.opacity.duration.150ms>
             <span x-text="error"></span>
             <button type="button" class="text-button" x-show="needsRefresh" @click="window.location.reload()">Refresh sign-in page</button>
@@ -20,14 +20,18 @@
         </label>
         <small id="signin-password-error" class="signin-field-error" x-show="fieldErrors.password" x-text="fieldErrors.password" x-cloak></small></div>
         <label class="check-label"><input type="checkbox" name="remember" value="1">Keep me signed in on this device</label>
-        <button class="button primary login-submit" type="submit" :disabled="busy">
-            <span x-show="!busy">Sign in</span>
-            <span x-show="busy" x-cloak x-text="status === 'success' ? 'Signed in…' : 'Signing in…'"></span>
-            <span x-show="!busy"><x-icon name="log-in"/></span>
-            <span class="signin-spinner" aria-hidden="true" x-show="busy && status !== 'success'" x-cloak></span>
-            <span class="signin-success-icon" aria-hidden="true" x-show="status === 'success'" x-cloak><x-icon name="check"/></span>
+        <button class="button primary login-submit" type="submit" :disabled="busy" :aria-busy="busy" :class="{ 'is-loading': busy && status !== 'success', 'is-success': status === 'success' }">
+            <span class="signin-button-sheen" aria-hidden="true" x-show="busy && status !== 'success'" x-cloak></span>
+            <span class="signin-button-content">
+                <span class="signin-button-icon" aria-hidden="true">
+                    <span x-show="!busy"><x-icon name="log-in"/></span>
+                    <span class="signin-spinner" x-show="busy && status !== 'success'" x-cloak><span class="signin-ball"></span></span>
+                    <span class="signin-success-icon" x-show="status === 'success'" x-cloak><x-icon name="check"/></span>
+                </span>
+                <span class="signin-label" x-text="!busy ? 'Sign in' : status === 'success' ? 'Signed in' : 'Signing in…'">Sign in</span>
+            </span>
         </button>
-        <p class="signin-status" role="status" aria-live="polite" x-show="busy" x-cloak x-text="status === 'success' ? 'You’re signed in. Opening your dashboard…' : 'Checking your account…'"></p>
+        <p class="signin-status" role="status" aria-live="polite" aria-atomic="true" :class="{ 'is-active': busy }" x-text="!busy ? '' : status === 'success' ? 'You’re signed in. Opening your dashboard…' : 'Checking your account…'"></p>
     </form>
     <p class="login-note">Staff access only. Ask your administrator for an account.</p>
     <p class="login-note">Copyright © 2026 Renz Carljansen Sarucam.</p>
