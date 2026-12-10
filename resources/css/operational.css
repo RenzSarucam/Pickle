@@ -34,6 +34,15 @@
 .summary-grid { align-items: stretch; }
 .summary-grid > .panel { min-width: 0; height: 100%; }
 .podium-ranking-note { margin-top: 14px; font-size: 12px; line-height: 1.6; }
+.podium-avatar { position: relative; display: inline-flex; padding-top: 25px; }
+.podium-crown { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: inline-flex; }
+.podium-crown .icon { width: 23px; height: 23px; stroke-width: 1.8; fill: color-mix(in srgb, currentColor 14%, transparent); }
+.place-1 .podium-crown { color: #eab308; }
+.place-2 .podium-crown { color: #cbd5e1; }
+.place-3 .podium-crown { color: #cd7f32; }
+:root[data-theme=light] .place-1 .podium-crown { color: #876300; }
+:root[data-theme=light] .place-2 .podium-crown { color: #53647a; }
+:root[data-theme=light] .place-3 .podium-crown { color: #8b4c1a; }
 .ranking-tie-label { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
 .ranking-explanation { margin-top: 16px; font-size: 12px; line-height: 1.7; }
 .account-menu { position: relative; flex-shrink: 0; }
