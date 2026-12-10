@@ -22,7 +22,7 @@ window.rankingsImageExport = () => ({
             headers: { Accept: 'application/json' }, signal: this.controller.signal,
         });
         if (response.redirected || response.status === 401 || response.status === 403) {
-            throw new ExportError('Your access has changed. Sign in with an active administrator account to export.');
+            throw new ExportError('Your access has changed. Sign in with an active staff account with permission to export.');
         }
         if (response.status === 422) throw new ExportError('Check the selected dates, then try again.');
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {

@@ -25,6 +25,13 @@ class ReportDownloadController extends Controller
         return response()->download($path, 'Pickle_Geng_Leaderboard.xlsx')->deleteFileAfterSend();
     }
 
+    public function sessionImage(OpenPlaySession $session, Request $request)
+    {
+        $data = app(ReportExportService::class)->sessionImageData($session->id, $request->user());
+
+        return response()->json($data)->header('Cache-Control', 'private, no-store');
+    }
+
     public function player(Player $player, Request $request)
     {
         $path = app(ReportExportService::class)->player($player->id, StatisticsFilter::fromInput($request->query()), $request->user());

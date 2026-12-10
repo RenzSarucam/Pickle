@@ -77,20 +77,45 @@ class ReportExportService
                 $period = $period ? $period.' · '.$range : $range;
             }
 
-            return [
-                'period' => $period,
-                'generated_at' => now('Asia/Manila')->format('M j, Y · g:i A').' PHT',
-                'players' => app(LeaderboardService::class)->rank($filter)->map(fn ($row) => [
-                    'rank' => $row['rank'],
-                    'name' => $row['player']->full_name,
-                    'games' => $row['games'],
-                    'wins' => $row['wins'],
-                    'losses' => $row['losses'],
-                    'win_percentage' => $row['win_percentage'],
-                    'scoring_tied' => $row['scoring_tied'],
-                ])->values()->all(),
+            return $this->imageData($filter, $period);
+        });
+    }
+
+    public function sessionImageData(int $sessionId, User $actor): array
+    {
+        StaffAccess::authorize($actor);
+
+        return $this->snapshot(function () use ($sessionId) {
+            $session = OpenPlaySession::findOrFail($sessionId);
+            $period = $session->name.' · '.$session->session_date->format('M j, Y');
+            if ($session->venue_name) {
+                $period .= ' · '.$session->venue_name;
+            }
+
+            return $this->imageData(new StatisticsFilter('current_session', $session->id), $period) + [
+                'scope' => 'session',
+                'filename' => 'Pickle_Geng_Session_'.$session->id.'_Standings',
             ];
         });
+    }
+
+    private function imageData(StatisticsFilter $filter, string $period): array
+    {
+        return [
+            'period' => $period,
+            'generated_at' => now('Asia/Manila')->format('M j, Y · g:i A').' PHT',
+            'players' => app(LeaderboardService::class)->rank($filter)->map(fn ($row) => [
+                'rank' => $row['rank'],
+                'name' => $row['player']->full_name,
+                'games' => $row['games'],
+                'wins' => $row['wins'],
+                'losses' => $row['losses'],
+                'win_points' => $row['win_points'],
+                'loss_points' => $row['loss_points'],
+                'win_percentage' => $row['win_percentage'],
+                'scoring_tied' => $row['scoring_tied'],
+            ])->values()->all(),
+        ];
     }
 
     private function snapshot(\Closure $capture): array

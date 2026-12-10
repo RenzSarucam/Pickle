@@ -32,7 +32,7 @@ class LeaderboardImageExportTest extends DomainTestCase
         $expected = app(LeaderboardService::class)->rank(new StatisticsFilter('current_session', $session->id));
         foreach ($expected as $i => $row) {
             $this->assertSame($row['player']->full_name, $players[$i]['name']);
-            foreach (['rank', 'games', 'wins', 'losses', 'scoring_tied'] as $key) {
+            foreach (['rank', 'games', 'wins', 'losses', 'win_points', 'loss_points', 'scoring_tied'] as $key) {
                 $this->assertSame($row[$key], $players[$i][$key]);
             }
             $this->assertEquals($row['win_percentage'], $players[$i]['win_percentage']);

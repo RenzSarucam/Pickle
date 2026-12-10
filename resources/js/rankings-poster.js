@@ -51,23 +51,22 @@ function lines(ctx, value, width) {
     return result.length ? result : [''];
 }
 
-function trophy(ctx, x, y) {
-    ctx.strokeStyle = '#f4d061';
-    ctx.fillStyle = '#f4d061';
-    ctx.lineWidth = 5;
+function crown(ctx, x, y, color) {
+    ctx.save();
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.lineWidth = 4;
+    ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(x - 22, y); ctx.lineTo(x + 22, y);
-    ctx.quadraticCurveTo(x + 20, y + 34, x, y + 34);
-    ctx.quadraticCurveTo(x - 20, y + 34, x - 22, y);
+    ctx.moveTo(x - 26, y + 10); ctx.lineTo(x - 18, y + 38);
+    ctx.lineTo(x + 18, y + 38); ctx.lineTo(x + 26, y + 10);
+    ctx.lineTo(x + 9, y + 21); ctx.lineTo(x, y);
+    ctx.lineTo(x - 9, y + 21); ctx.closePath();
+    ctx.globalAlpha = .14;
     ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(x - 22, y + 4); ctx.lineTo(x - 36, y + 4);
-    ctx.quadraticCurveTo(x - 36, y + 27, x - 17, y + 26);
-    ctx.moveTo(x + 22, y + 4); ctx.lineTo(x + 36, y + 4);
-    ctx.quadraticCurveTo(x + 36, y + 27, x + 17, y + 26);
-    ctx.moveTo(x, y + 34); ctx.lineTo(x, y + 48);
-    ctx.moveTo(x - 18, y + 48); ctx.lineTo(x + 18, y + 48);
+    ctx.globalAlpha = 1;
     ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 17, y + 46); ctx.lineTo(x + 17, y + 46); ctx.stroke();
+    ctx.restore();
 }
 
 function drawHeader(ctx, snapshot, top, podiumTop, podiumBottom, pageIndex, pageCount) {
@@ -79,7 +78,7 @@ function drawHeader(ctx, snapshot, top, podiumTop, podiumBottom, pageIndex, page
     text(ctx, 'Play. Shuffle. Repeat.', 144, 109, 19, COLORS.muted);
     text(ctx, `${snapshot.players.length} PLAYERS`, 1152, 69, 20, COLORS.lime, 'right', 700);
     if (pageCount > 1) text(ctx, `IMAGE ${pageIndex + 1} OF ${pageCount}`, 1152, 102, 18, COLORS.muted, 'right');
-    text(ctx, 'OPEN PLAY LEADERBOARD', 48, 159, 19, COLORS.muted, 'left', 700);
+    text(ctx, snapshot.scope === 'session' ? 'SESSION STANDINGS' : 'OPEN PLAY LEADERBOARD', 48, 159, 19, COLORS.muted, 'left', 700);
     text(ctx, 'THE GENG', 48, 230, 66, COLORS.text, 'left', 800);
     font(ctx, 66, 800);
     text(ctx, 'RANKINGS', 48 + ctx.measureText('THE GENG ').width, 230, 66, COLORS.lime, 'left', 800);
@@ -87,9 +86,9 @@ function drawHeader(ctx, snapshot, top, podiumTop, podiumBottom, pageIndex, page
     lines(ctx, snapshot.period, 1104).forEach((line, i) => text(ctx, line, 48, 270 + i * 28, 21, COLORS.muted));
 
     const podium = [
-        { index: 1, x: 72, offset: 40, color: '#d0d9e2' },
-        { index: 0, x: 435, offset: 0, color: '#f4d061' },
-        { index: 2, x: 798, offset: 65, color: '#d99b6c' },
+        { index: 1, x: 72, offset: 40, color: '#cbd5e1' },
+        { index: 0, x: 435, offset: 0, color: '#eab308' },
+        { index: 2, x: 798, offset: 65, color: '#cd7f32' },
     ];
     for (const place of podium) {
         const player = snapshot.players[place.index];
@@ -100,13 +99,14 @@ function drawHeader(ctx, snapshot, top, podiumTop, podiumBottom, pageIndex, page
         const metricsY = nameY + top[place.index].length * 28 + 12;
         text(ctx, `${player.wins} ${player.wins === 1 ? 'WIN' : 'WINS'} · ${player.win_percentage}%`, center, metricsY, 25, COLORS.lime, 'center', 700);
         text(ctx, `${player.games} games · ${player.losses} losses`, center, metricsY + 28, 18, COLORS.muted, 'center');
-        if (player.scoring_tied) text(ctx, 'Equal scoring stats *', center, metricsY + 52, 15, COLORS.muted, 'center');
+        text(ctx, `${player.win_points} win points · ${player.loss_points} loss points`, center, metricsY + 56, 17, COLORS.muted, 'center');
+        if (player.scoring_tied) text(ctx, 'Equal scoring stats *', center, metricsY + 80, 15, COLORS.muted, 'center');
         const stepTop = podiumBottom - 205 + place.offset;
         box(ctx, place.x, stepTop, 330, podiumBottom - stepTop, COLORS.surface, COLORS.line, 2);
         ctx.fillStyle = place.color;
         ctx.fillRect(place.x, stepTop, 330, 12);
         text(ctx, player.rank, center, stepTop + (podiumBottom - stepTop) / 2 + 39, 94, place.color, 'center', 800);
-        if (place.index === 0) trophy(ctx, center, podiumTop);
+        crown(ctx, center, podiumTop + place.offset, place.color);
     }
 }
 
@@ -126,7 +126,7 @@ export async function renderRankingsImages(snapshot) {
     font(measure, 24);
     const remaining = snapshot.players.slice(3).map(player => {
         const name = lines(measure, player.name, 350);
-        return { player, name, height: Math.max(64, name.length * 29 + 24) + (player.scoring_tied ? 18 : 0) };
+        return { player, name, height: Math.max(84, name.length * 29 + 44) + (player.scoring_tied ? 18 : 0) };
     });
     const pages = [[]];
     let used = rowsTop;
@@ -164,7 +164,8 @@ export async function renderRankingsImages(snapshot) {
             ctx.fillRect(MARGIN, y, WIDTH - 2 * MARGIN, rowHeight);
             text(ctx, player.rank, 98, y + 40, 30, COLORS.text, 'center', 800);
             name.forEach((line, i) => text(ctx, line, 176, y + 37 + i * 29, 24));
-            if (player.scoring_tied) text(ctx, 'Equal scoring stats *', 176, y + 37 + name.length * 29 - 6, 15, COLORS.muted);
+            text(ctx, `${player.win_points} win points · ${player.loss_points} loss points`, 176, y + 37 + name.length * 29 - 6, 17, COLORS.muted);
+            if (player.scoring_tied) text(ctx, 'Equal scoring stats *', 176, y + 37 + name.length * 29 + 14, 15, COLORS.muted);
             for (const [value, x] of [[player.games, 640], [player.wins, 770], [player.losses, 900], [`${player.win_percentage}%`, 1050]]) {
                 text(ctx, value, x, y + 40, 26, COLORS.text, 'center', 700);
             }
@@ -177,7 +178,7 @@ export async function renderRankingsImages(snapshot) {
         text(ctx, `Generated ${snapshot.generated_at}`, 48, height - 23, 16, COLORS.muted, 'left', 400);
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Could not create the image.');
-        images.push({ blob, filename: `Pickle_Geng_Rankings${pages.length > 1 ? `_${pageIndex + 1}_of_${pages.length}` : ''}.png` });
+        images.push({ blob, filename: `${snapshot.filename || 'Pickle_Geng_Rankings'}${pages.length > 1 ? `_${pageIndex + 1}_of_${pages.length}` : ''}.png` });
         canvas.width = canvas.height = 1;
     }
     return images;

@@ -29,6 +29,8 @@ Use Extend minutes for 15, 30, 60, or any valid custom minute count. An active o
 
 ## Results, rankings, and reports
 
+In Session History, open a session and choose **Export PNG** beside **Export session XLSX**, then **Download PNG** in the preview. The image includes that session's name/date/venue, gold/silver/bronze crowns, ranked players, games/wins/losses/win percentage, and win/loss points from completed games only. Long standings split into numbered images. Administrators and facilitators can export session standings; broad Leaderboard PNG export remains administrator-only. Access is checked again before download.
+
 Game History preserves every state. Administrators select Correct result for a completed match, enter legal scores and a reason, and save an audit. Rankings/profile/report metrics update; rotation never repeats.
 
 Rankings sort by wins, exact win percentage, point differential, then total team points scored. Each player has a unique position. Exact scoring ties are labelled and keep player record order. Zero-game players are unranked; stars are ability assessments, not points. Team scores are credited to each teammate and are not individual rally counts.
