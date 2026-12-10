@@ -21,10 +21,21 @@
             document.addEventListener('livewire:navigated', restoreTheme);
         })();
     </script>
-    @vite(['resources/css/app.css','resources/js/app.js'])
+    <style>{!! file_get_contents(resource_path('css/page-loading.css')) !!}</style>
+    <script>{!! file_get_contents(resource_path('js/page-loading.js')) !!}</script>
+    @if(\Illuminate\Support\Facades\Vite::isRunningHot())
+        @vite(['resources/css/app.css','resources/js/app.js'])
+    @else
+        {{-- Full visits paint the loader first; navigations match the already-loaded link for Livewire deduplication. --}}
+        <link rel="stylesheet" data-pickle-styles href="{{ \Illuminate\Support\Facades\Vite::asset('resources/css/app.css') }}" media="{{ request()->hasHeader('X-Livewire-Navigate') ? 'all' : 'print' }}" onload="this.media='all'; document.dispatchEvent(new Event('pickle:styles-ready'))">
+        <noscript><link rel="stylesheet" href="{{ \Illuminate\Support\Facades\Vite::asset('resources/css/app.css') }}"></noscript>
+        @vite(['resources/js/app.js'])
+    @endif
     @livewireStyles
 </head>
 <body>
+<x-page-loader/>
+<div id="page-content">
 <a class="skip-link" href="#main">Skip to content</a>
 @auth
 @php($nav=[['dashboard','/','layout-dashboard','Dashboard'],['open-play','/open-play','shuffle','Open Play'],['players','/players','users','Players'],['waiting-queue','/waiting-queue','list-ordered','Waiting Queue'],['leaderboard','/leaderboard','trophy','Leaderboard'],['statistics','/statistics','chart-no-axes-combined','Statistics'],['game-history','/game-history','history','Game History'],['session-history','/session-history','calendar-days','Session History'],['settings','/settings','settings','Settings']])
@@ -46,5 +57,6 @@
 <main id="main" class="guest-shell">{{ $slot }}</main>
 @endauth
 <div class="toast" role="status" x-data="{message:'', visible:false}" x-show="visible" x-cloak @toast.window="message=$event.detail.message; visible=true; setTimeout(()=>visible=false,4500)" x-transition><x-icon name="check"/><span x-text="message"></span></div>
+</div>
 @livewireScripts
 </body></html>

@@ -39,4 +39,6 @@ For a shareable rankings picture, select the period on Leaderboard, choose **Exp
 
 ## Display and settings
 
+Pickle Geng shows a branded loading screen on first opening and during slower page changes, using your saved dark/light theme. It fades away when the page is ready. If loading takes longer than usual or a page file fails, use Retry to load the intended page again. During a slow page change, Stay on this page cancels that navigation and keeps the current page available. Offline messages update when the connection returns; retries are explicit and do not resubmit game scores or other changes.
+
 Use the sun/theme control for persistent light/dark mode. Mobile More contains Queue, Statistics, History, Settings, and logout. Administrators can change new-session defaults, replace the logo using a validated image, and create/edit/deactivate facilitators. Account deactivation removes access on subsequent requests.

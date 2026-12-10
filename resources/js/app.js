@@ -74,3 +74,5 @@ window.pickleChart = (canvas, type, data) => {
     applyChartTheme(chart);
     return chart;
 };
+
+document.dispatchEvent(new CustomEvent('pickle:app-ready'));

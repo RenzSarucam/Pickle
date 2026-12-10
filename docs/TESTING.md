@@ -74,3 +74,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-pgsql.ps1
 ```
 
 Credentials remain in ignored `.runtime/pgsql-credentials.json`; the Docker env file is also ignored and excluded from deployment. Tests exercise native one-shot PostgreSQL parameters (named prepares disabled), booleans, normal migrations, all domain/UI features, concurrent mutations, and consistent report snapshots. The PostgreSQL-only binding regression is deliberately skipped by the SQLite suite.
+
+## Page loading and weak connections
+
+Run `node tools/browser-page-loading.mjs` against the existing dedicated QA server at `http://127.0.0.1:8766`, using the isolated `.runtime/qa.sqlite` database and QA server environment above. The script reads ignored local QA staff credentials; it creates no operational records and must never target production.
+
+The regression withholds startup CSS/JavaScript, verifies startup recovery, deliberately aborts the app bundle, checks explicit retry and keyboard focus, and captures startup/navigation at all six PRD widths in both themes. It also covers slow/canceled navigation, the mobile More dialog's native top layer, offline/reconnect/retry, failed requests, repeated navigation, Back/Forward, reduced motion, and JavaScript-disabled fallback. Expected Alpine errors during the deliberately missing app bundle are recorded separately; normal page errors must remain empty. Artifacts and the report stay ignored in `.runtime/page-loading`.
