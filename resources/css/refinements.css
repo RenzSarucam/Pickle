@@ -1,4 +1,7 @@
 /* Operational text remains legible on courts and in outdoor light. */
+/* Loader/skip navigation focus the content landmark; controls keep their own focus rings. */
+#main:focus-visible { outline: none; }
+
 /* Keep single-select chevrons comfortably inside the control. */
 :root {
     --dropdown-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23a4b1c3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
