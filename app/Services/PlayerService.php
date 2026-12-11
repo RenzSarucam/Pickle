@@ -41,6 +41,18 @@ class PlayerService
         });
     }
 
+    public function restore(int $playerId, User $actor): void
+    {
+        StaffAccess::authorize($actor, true);
+        DB::transaction(function () use ($playerId) {
+            SessionControl::whereKey(1)->lockForUpdate()->firstOrFail();
+            $player = Player::whereKey($playerId)->lockForUpdate()->firstOrFail();
+            if (! $player->is_active) {
+                $player->update(['is_active' => true]);
+            }
+        });
+    }
+
     private function validate(array $input): array
     {
         $input['full_name'] = trim($input['full_name'] ?? '');

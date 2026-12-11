@@ -148,6 +148,13 @@ class PlayerManager extends Component
         $this->dispatch('toast', message: 'Player archived. Their history is preserved.');
     }
 
+    public function restore(int $id): void
+    {
+        app(PlayerService::class)->restore($id, auth()->user());
+        $this->dispatch('toast', message: 'Player restored to the active list.');
+        $this->dispatch('player-restored');
+    }
+
     public function attendance(int $id, string $action, int $sessionId): void
     {
         $s = OpenPlaySession::findOrFail($sessionId);

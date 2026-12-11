@@ -29,8 +29,9 @@
 .archive-dialog-footer .button { min-height: 46px; white-space: nowrap; }
 .archive-dialog-footer .icon { width: 17px; height: 17px; }
 .archive-dialog-error { margin-top: 18px; color: var(--danger); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
-.player-archive-action { gap: 7px; }
-.player-archive-action .icon { width: 15px; height: 15px; }
+.player-archive-action, .player-restore-action { gap: 7px; }
+.player-archive-action .icon, .player-restore-action .icon { width: 15px; height: 15px; }
+.player-restore-action { color: var(--green); }
 @media (max-width: 539px) {
     .archive-dialog-body { padding: 24px 22px; }
     .archive-dialog-footer { padding: 18px 22px; }

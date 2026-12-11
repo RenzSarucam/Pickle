@@ -5,9 +5,9 @@ import './player-archive';
 import './rankings-image-export';
 import './app-updates';
 import Chart from 'chart.js/auto';
-import { createIcons, Archive, LayoutDashboard, Users, Timer, Trophy, Crown, RefreshCw, ArrowUpRight, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
+import { createIcons, Archive, RotateCcw, LayoutDashboard, Users, Timer, Trophy, Crown, RefreshCw, ArrowUpRight, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
 
-const icons = { Archive, LayoutDashboard, Users, Timer, Trophy, Crown, RefreshCw, ArrowUpRight, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
+const icons = { Archive, RotateCcw, LayoutDashboard, Users, Timer, Trophy, Crown, RefreshCw, ArrowUpRight, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
 let iconFrame = null;
 const drawIcons = () => {
     if (iconFrame !== null) return;

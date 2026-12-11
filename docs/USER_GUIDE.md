@@ -50,3 +50,7 @@ This is a website refresh notice: the new code must already be deployed, and new
 Pickle Geng shows a branded loading screen on first opening and during slower page changes, using your saved dark/light theme. It fades away when the page is ready. If loading takes longer than usual or a page file fails, use Retry to load the intended page again. During a slow page change, Stay on this page cancels that navigation and keeps the current page available. Offline messages update when the connection returns; retries are explicit and do not resubmit game scores or other changes.
 
 Use the sun/theme control for persistent light/dark mode. Mobile More contains Queue, Statistics, History, Settings, and logout. Administrators can change new-session defaults, replace the logo using a validated image, and create/edit/deactivate facilitators. Account deactivation removes access on subsequent requests.
+
+## Restore an archived player
+
+As an administrator, open Players, set Status to Archived players, find the player, and choose Restore. The player returns to Active players with their name, stars, photo, notes and history preserved. The All players filter also exposes Restore for archived players. Restore does not check the player into a session; check them in separately when ready.
