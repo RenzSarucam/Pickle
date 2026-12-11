@@ -1,0 +1,34 @@
+/* Player availability has its own palette; session and result badges stay separate. */
+:root { --player-ready: #86efac; --player-playing: #5eead4; }
+:root[data-theme=light] { --player-ready: #166534; --player-playing: #0f766e; }
+
+.badge.player-status {
+    --player-status-color: var(--muted);
+    color: var(--player-status-color);
+    background: color-mix(in srgb, var(--player-status-color) 9%, var(--surface));
+    border-color: color-mix(in srgb, var(--player-status-color) 25%, var(--surface));
+    border-radius: 6px;
+    gap: 6px;
+    min-height: 25px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.player-status::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.player-status.available { --player-status-color: var(--player-ready); }
+.player-status.waiting, .player-status.assigned { --player-status-color: var(--blue); }
+.player-status.playing { --player-status-color: var(--player-playing); }
+.player-status.resting { --player-status-color: var(--warning); }
+.player-status.archived, .player-status.inactive, .player-status.checked_out { --player-status-color: var(--muted); }
+
+@media (forced-colors: active) {
+    .badge.player-status { color: CanvasText; background: Canvas; border-color: CanvasText; }
+}

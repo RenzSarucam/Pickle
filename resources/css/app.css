@@ -12,6 +12,7 @@
 @import './rankings-export.css';
 @import './player-photo.css';
 @import './player-archive.css';
+@import './player-status.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
