@@ -9,6 +9,8 @@ use App\Services\PlayerService;
 use App\Services\StaffAccess;
 use App\Support\Media;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -34,6 +36,14 @@ class PlayerManager extends Component
     public ?int $editingId = null;
 
     public bool $showForm = false;
+
+    public bool $showArchive = false;
+
+    #[Locked]
+    public ?int $archivePlayerId = null;
+
+    #[Locked]
+    public string $archivePlayerName = '';
 
     public $photo;
 
@@ -100,6 +110,36 @@ class PlayerManager extends Component
         $this->showForm = false;
         $this->reset(['fullName', 'nickname', 'notes', 'editingId', 'photo']);
         $this->dispatch('toast', message: 'Player saved.');
+    }
+
+    public function beginArchive(int $id): void
+    {
+        StaffAccess::authorize(auth()->user(), true);
+        $player = Player::findOrFail($id);
+        $this->resetValidation('archive');
+        $this->archivePlayerId = $player->id;
+        $this->archivePlayerName = $player->full_name;
+        $this->showArchive = true;
+    }
+
+    public function confirmArchive(): void
+    {
+        StaffAccess::authorize(auth()->user(), true);
+        if (! $this->showArchive || $this->archivePlayerId === null) {
+            return;
+        }
+
+        $this->resetValidation('archive');
+        try {
+            $this->archive($this->archivePlayerId);
+        } catch (ValidationException $error) {
+            $this->addError('archive', $error->validator->errors()->first());
+
+            return;
+        }
+
+        $this->showArchive = false;
+        $this->reset(['archivePlayerId', 'archivePlayerName']);
     }
 
     public function archive(int $id): void

@@ -1,11 +1,13 @@
 import './bootstrap';
 import './staff-login';
 import './player-photo';
+import './player-archive';
 import './rankings-image-export';
+import './app-updates';
 import Chart from 'chart.js/auto';
-import { createIcons, LayoutDashboard, Users, Timer, Trophy, Crown, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
+import { createIcons, Archive, LayoutDashboard, Users, Timer, Trophy, Crown, RefreshCw, ArrowUpRight, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download } from 'lucide';
 
-const icons = { LayoutDashboard, Users, Timer, Trophy, Crown, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
+const icons = { Archive, LayoutDashboard, Users, Timer, Trophy, Crown, RefreshCw, ArrowUpRight, ChartNoAxesCombined, History, CalendarDays, Settings, LogOut, LogIn, Sun, Moon, Plus, Shuffle, Play, Check, MoreHorizontal, ListOrdered, MapPin, Download };
 let iconFrame = null;
 const drawIcons = () => {
     if (iconFrame !== null) return;

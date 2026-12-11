@@ -43,6 +43,10 @@ For a shareable rankings picture, select the period on Leaderboard, choose **Exp
 
 ## Display and settings
 
+When a newer deployed version is detected in an already-open staff tab, a small **New update available** banner appears. **Update now** checks the connection and refreshes the page to the deployed version; wait for saves/uploads to finish and review any edited-form warning. **Later** hides the notice for **20 minutes**, then reminds again if the loaded page is still older. Repeated Later restarts that period; matching tabs share the deadline. Closed/background tabs can show an overdue reminder when you return. Saved games, players, scores, and server timers remain stored normally.
+
+This is a website refresh notice: the new code must already be deployed, and newly opened pages use it immediately. The monitor must first be deployed and loaded before it can notify a tab about future deployments. If browser storage is unavailable, the current tab still remembers Later while it stays open.
+
 Pickle Geng shows a branded loading screen on first opening and during slower page changes, using your saved dark/light theme. It fades away when the page is ready. If loading takes longer than usual or a page file fails, use Retry to load the intended page again. During a slow page change, Stay on this page cancels that navigation and keeps the current page available. Offline messages update when the connection returns; retries are explicit and do not resubmit game scores or other changes.
 
 Use the sun/theme control for persistent light/dark mode. Mobile More contains Queue, Statistics, History, Settings, and logout. Administrators can change new-session defaults, replace the logo using a validated image, and create/edit/deactivate facilitators. Account deactivation removes access on subsequent requests.

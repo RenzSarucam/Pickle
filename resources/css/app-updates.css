@@ -1,0 +1,21 @@
+.app-update-banner { background: var(--surface); border-bottom: 1px solid var(--line); animation: app-update-enter 180ms ease-out; }
+.app-update-banner[hidden] { display: none !important; }
+.app-update-inner { max-width: 1750px; margin: auto; padding: 13px 38px; display: flex; align-items: center; gap: 14px; }
+.app-update-symbol { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 9px; color: var(--green); background: color-mix(in srgb, var(--green) 9%, transparent); }
+.app-update-symbol .icon { width: 18px; height: 18px; }
+.app-update-copy { flex: 1; min-width: 0; }
+.app-update-copy strong { display: block; font-size: 14px; font-weight: 650; }
+.app-update-copy p { margin-top: 3px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.app-update-actions { display: flex; align-items: center; flex-shrink: 0; gap: 8px; }
+.app-update-actions .button { min-height: 44px; padding: 10px 14px; font-size: 12px; }
+.app-update-actions .app-update-later { background: transparent; border-color: transparent; color: var(--muted); }
+.app-update-actions .app-update-later:hover { color: var(--ink); background: var(--quiet); }
+.app-update-actions .icon { width: 15px; height: 15px; }
+.app-update-banner[data-updating=true] .app-update-symbol .icon { animation: signin-spin 1s linear infinite; }
+@keyframes app-update-enter { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1023px) { .app-update-inner { padding-inline: 24px; } }
+@media (max-width: 539px) {
+    .app-update-inner { padding: 14px 18px; flex-wrap: wrap; align-items: flex-start; gap: 10px 12px; }
+    .app-update-actions { width: 100%; padding-left: 46px; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .app-update-banner, .app-update-banner[data-updating=true] .app-update-symbol .icon { animation: none; } }

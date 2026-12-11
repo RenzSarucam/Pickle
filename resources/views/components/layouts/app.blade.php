@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#101722"><meta name="description" content="Pickle Geng — pickleball open play, fair court rotation, and community results.">
     <meta name="page-type" content="software"><meta name="site-kind" content="software">
     <title>Pickle Geng</title>
+    @auth
+        <meta name="pickle-release" content="{{ app(\App\Support\AppRelease::class)->current() ?? '' }}">
+        <meta name="pickle-release-url" content="{{ route('app.release', [], false) }}">
+    @endauth
     <script>
         (() => {
             const restoreTheme = () => {
@@ -48,6 +52,7 @@
 </aside>
 <div class="app-shell">
     <header class="topbar"><span class="topbar-label">THE OPEN PLAY DESK</span><div class="topbar-actions"><x-visitor-date/><livewire:theme-toggle/><x-account-menu/></div></header>
+    <x-app-update-banner/>
     <main id="main" class="main-content">{{ $slot }}</main>
     <footer class="app-footer"><span>Copyright © 2026 Renz Carljansen Sarucam.</span></footer>
 </div>

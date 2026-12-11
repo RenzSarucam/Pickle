@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\ReconcileController;
+use App\Http\Controllers\ReleaseController;
 use App\Http\Controllers\ReportDownloadController;
 use App\Livewire\Dashboard;
 use App\Livewire\GameHistory;
@@ -23,6 +24,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [SessionController::class, 'store']);
 });
 Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/app/release', ReleaseController::class)->name('app.release');
     Route::get('/', Dashboard::class)->name('dashboard');
     Route::get('/open-play', Dashboard::class)->name('open-play');
     Route::get('/players', PlayerManager::class)->name('players');

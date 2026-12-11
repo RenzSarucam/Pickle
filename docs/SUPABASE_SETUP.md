@@ -82,3 +82,11 @@ Sources checked December 3, 2026:
 - [PHP 8.4 runtime demo](https://example-php-8-4.vercel.app/)
 - [Supabase poolers](https://supabase.com/docs/guides/database/connecting-to-postgres)
 - [Supabase S3 credentials](https://supabase.com/docs/guides/storage/s3/authentication)
+
+## Real update notices
+
+The existing Composer/Vercel build hook already runs `npm run build`. Vite now emits a fresh opaque release ID into `public/build/release.json` on every production build, including releases with only backend changes. Keep that generated file in the same deployed artifact as its matching application/assets; no manual version environment variable or database migration is required. The authenticated `/app/release` endpoint reads the artifact and disables browser/CDN caching. This does not rely on Vercel system-variable exposure.
+
+Existing staff tabs that have loaded this monitor check while visible about once a minute and on focus/reconnect. A changed release shows the slim banner. Update now performs a real browser reload after pending-save/upload and edited-form checks. Later persists a 20-minute reminder for tabs with the same loaded release; storage failures use a current-tab memory fallback. There is no automatic page reload or remote deployment initiated by the button.
+
+First rollout: deploy this monitor and have staff load that version. Subsequent deployments can then be detected by those already-open tabs. Pages opened or manually refreshed after a deployment already load the latest version. Server routes/rules are active once deployed, so maintain compatibility with existing clients/sessions; this notice does not provide per-user backend version isolation. Hosted behavior still needs normal deployment verification; local intercepted browser deployments are not a live-site test.

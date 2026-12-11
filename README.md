@@ -125,6 +125,10 @@ Production cron, once per minute:
 
 `php artisan pickle:reconcile-sessions` can also be run manually. Every relevant action independently enforces expiration.
 
+## Application update notices
+
+Production builds also generate `public/build/release.json`. Deploy it together with the matching build assets and application code. Already-open staff tabs check for a changed release and offer **Update now** or a **20-minute Later reminder**; newly opened pages use the current deployment. The first rollout must be loaded before future-release notices can work. See the [user guide](docs/USER_GUIDE.md) for refresh and unsaved-input behavior.
+
 ## Optional development demo
 
 <details>
