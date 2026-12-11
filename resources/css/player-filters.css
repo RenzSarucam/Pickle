@@ -1,0 +1,64 @@
+/* Keep native select semantics and Livewire bindings; enhance supported browser pickers. */
+@supports (appearance: base-select) {
+    select.player-filter-select:not([multiple]):not([size]),
+    select.player-filter-select::picker(select) {
+        appearance: base-select;
+    }
+    select.player-filter-select {
+        cursor: pointer;
+    }
+    select.player-filter-select::picker-icon {
+        display: none; /* The shared inset chevron remains the single dropdown indicator. */
+    }
+    select.player-filter-select:open {
+        border-color: var(--green);
+        outline: 2px solid color-mix(in srgb, var(--green) 35%, transparent);
+        outline-offset: 3px;
+    }
+    select.player-filter-select::picker(select) {
+        padding: 6px;
+        margin-block: 7px;
+        max-inline-size: calc(100vw - 24px);
+        max-block-size: min(340px, calc(100dvh - 24px));
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        background: var(--surface);
+        box-shadow: 0 14px 40px #0003;
+    }
+    select.player-filter-select option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 7px;
+        color: var(--ink);
+        background: transparent;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    select.player-filter-select option:checked {
+        background: color-mix(in srgb, var(--green) 10%, var(--surface));
+        font-weight: 600;
+    }
+    select.player-filter-select option:hover,
+    select.player-filter-select option:focus {
+        color: var(--ink);
+        background: var(--quiet);
+        outline: none;
+    }
+    select.player-filter-select option::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+        color: var(--green);
+    }
+}
+@media (forced-colors: active) {
+    select.player-filter-select:open { outline: 2px solid Highlight; }
+    select.player-filter-select::picker(select) { border-color: CanvasText; box-shadow: none; }
+    select.player-filter-select option:checked { color: HighlightText; background: Highlight; }
+    select.player-filter-select option::checkmark { color: currentColor; }
+}
